@@ -1,0 +1,128 @@
+import { motion } from "framer-motion";
+import { MessageCircle, Mail, Phone, MapPin, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const contactMethods = [
+  {
+    icon: MessageCircle,
+    title: "WhatsApp",
+    description: "Chat with us directly",
+    action: "Start Chat",
+    href: "https://wa.me/2348012345678",
+  },
+  {
+    icon: Mail,
+    title: "Email",
+    description: "support@edike.africa",
+    action: "Send Email",
+    href: "mailto:support@edike.africa",
+  },
+  {
+    icon: Phone,
+    title: "Phone",
+    description: "+234 801 234 5678",
+    action: "Call Us",
+    href: "tel:+2348012345678",
+  },
+];
+
+export const Contact = () => {
+  return (
+    <section id="contact" className="section-padding bg-card">
+      <div className="container-tight mx-auto">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
+          {/* Left Content */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="inline-block px-4 py-1.5 rounded-full bg-warm-orange-light text-accent text-sm font-semibold mb-4">
+              Get In Touch
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+              We're here to <span className="text-primary">help</span>
+            </h2>
+            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+              Have questions about Edike? Need help with your application? We're
+              just a message away. Our friendly support team is ready to guide
+              you through every step.
+            </p>
+
+            <div className="bg-teal-light rounded-2xl p-6 mb-8">
+              <p className="text-foreground font-medium mb-2">
+                "We're here to help you through every step."
+              </p>
+              <p className="text-sm text-muted-foreground">
+                — The Edike Support Team
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3 text-muted-foreground">
+              <MapPin className="w-5 h-5 text-primary" />
+              <span>Lagos, Nigeria</span>
+            </div>
+          </motion.div>
+
+          {/* Right - Contact Cards */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="space-y-4"
+          >
+            {contactMethods.map((method, index) => (
+              <motion.a
+                key={index}
+                href={method.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
+                className="group flex items-center justify-between p-6 rounded-2xl bg-background border border-border hover:border-primary/30 hover:shadow-large transition-all duration-300"
+              >
+                <div className="flex items-center gap-5">
+                  <div className="w-14 h-14 rounded-xl bg-teal-light flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
+                    <method.icon className="w-7 h-7 text-primary group-hover:text-primary-foreground" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold">{method.title}</h3>
+                    <p className="text-muted-foreground">{method.description}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 text-primary font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <span className="hidden sm:inline">{method.action}</span>
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </motion.a>
+            ))}
+
+            {/* CTA Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.6 }}
+              className="bg-hero-gradient rounded-2xl p-8 text-center"
+            >
+              <h3 className="text-xl font-bold text-primary-foreground mb-3">
+                Ready to get started?
+              </h3>
+              <p className="text-primary-foreground/80 mb-6">
+                Join thousands of parents who trust Edike
+              </p>
+              <Button variant="heroOutline" size="lg" className="w-full sm:w-auto">
+                Start Your Application
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </motion.div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
