@@ -2,18 +2,21 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link, useLocation } from "react-router-dom";
 import edikeLogo from "@/assets/edike-logo.png";
 
 const navLinks = [
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Features", href: "#features" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "How It Works", href: "/how-it-works" },
+  { label: "Calculator", href: "/calculator" },
+  { label: "Features", href: "/features" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,6 +25,8 @@ export const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const isActive = (href: string) => location.pathname === href;
 
   return (
     <motion.header
@@ -37,20 +42,24 @@ export const Navbar = () => {
       <nav className="container-tight mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2">
             <img src={edikeLogo} alt="Edike Africa" className="h-8 md:h-10" />
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.label}
-                href={link.href}
-                className="text-foreground/80 hover:text-primary font-medium transition-colors duration-200"
+                to={link.href}
+                className={`font-medium transition-colors duration-200 ${
+                  isActive(link.href)
+                    ? "text-primary"
+                    : "text-foreground/80 hover:text-primary"
+                }`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -86,14 +95,18 @@ export const Navbar = () => {
             >
               <div className="flex flex-col gap-4">
                 {navLinks.map((link) => (
-                  <a
+                  <Link
                     key={link.label}
-                    href={link.href}
+                    to={link.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-foreground/80 hover:text-primary font-medium transition-colors py-2"
+                    className={`font-medium transition-colors py-2 ${
+                      isActive(link.href)
+                        ? "text-primary"
+                        : "text-foreground/80 hover:text-primary"
+                    }`}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 ))}
                 <div className="flex flex-col gap-3 pt-4 border-t border-border">
                   <Button variant="outline" className="w-full">
