@@ -87,12 +87,10 @@ const HowItWorksPage = () => {
                   Start your application today and get your child's school fees paid within 24 hours.
                 </p>
                 <div className="space-y-4">
-                  <Link to="/calculator" className="block">
-                    <Button className="w-full" size="lg">
-                      Calculate Your Repayment
-                      <ArrowRight className="ml-2 w-4 h-4" />
-                    </Button>
-                  </Link>
+                  <Button className="w-full" size="lg">
+                    Get Started
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </Button>
                   <Link to="/contact" className="block">
                     <Button variant="outline" className="w-full" size="lg">
                       Talk to Our Team

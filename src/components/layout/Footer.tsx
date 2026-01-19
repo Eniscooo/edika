@@ -5,7 +5,6 @@ import edikeLogo from "@/assets/edike-logo.png";
 const footerLinks = {
   product: [
     { label: "How It Works", href: "/how-it-works" },
-    { label: "Calculator", href: "/calculator" },
     { label: "Features", href: "/features" },
   ],
   company: [
@@ -15,7 +14,7 @@ const footerLinks = {
   ],
   support: [
     { label: "Help Center", href: "/contact" },
-    { label: "FAQs", href: "/calculator" },
+    { label: "FAQs", href: "/contact" },
     { label: "Contact Support", href: "/contact" },
   ],
   legal: [

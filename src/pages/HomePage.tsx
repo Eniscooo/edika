@@ -110,11 +110,9 @@ const HomePage = () => {
                 Join thousands of parents who trust Edike to keep their children in school
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link to="/calculator">
-                  <Button size="lg" className="bg-white text-primary hover:bg-white/90">
-                    Calculate Your Repayment
-                  </Button>
-                </Link>
+                <Button size="lg" className="bg-white text-primary hover:bg-white/90">
+                  Get Started
+                </Button>
                 <Link to="/how-it-works">
                   <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
                     See How It Works

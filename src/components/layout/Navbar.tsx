@@ -7,7 +7,6 @@ import edikeLogo from "@/assets/edike-logo.png";
 
 const navLinks = [
   { label: "How It Works", href: "/how-it-works" },
-  { label: "Calculator", href: "/calculator" },
   { label: "Features", href: "/features" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -65,9 +64,6 @@ export const Navbar = () => {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <Button variant="ghost" size="sm">
-              Sign In
-            </Button>
             <Button variant="default" size="sm">
               Get Started
             </Button>
@@ -109,9 +105,6 @@ export const Navbar = () => {
                   </Link>
                 ))}
                 <div className="flex flex-col gap-3 pt-4 border-t border-border">
-                  <Button variant="outline" className="w-full">
-                    Sign In
-                  </Button>
                   <Button variant="default" className="w-full">
                     Get Started
                   </Button>
