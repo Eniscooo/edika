@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { Footer } from "@/components/layout/Footer";
+import { SEO } from "@/components/SEO";
 import { motion } from "framer-motion";
 import { ArrowRight, Shield, Clock, School, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -31,8 +32,14 @@ const quickFeatures = [
 
 const HomePage = () => {
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
+    <>
+      <SEO
+        title="Pay School Fees Instantly, Repay Comfortably"
+        description="Edike helps African parents pay school fees instantly with flexible repayment plans. Keep your child in school while managing finances comfortably. Trusted by 10,000+ families."
+        canonical="https://edike.africa"
+      />
+      <div className="min-h-screen bg-background">
+        <Navbar />
       <main>
         <Hero />
         
@@ -124,7 +131,8 @@ const HomePage = () => {
         </section>
       </main>
       <Footer />
-    </div>
+      </div>
+    </>
   );
 };
 

@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Footer } from "@/components/layout/Footer";
+import { SEO } from "@/components/SEO";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -16,8 +17,14 @@ const requirements = [
 
 const HowItWorksPage = () => {
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
+    <>
+      <SEO
+        title="How It Works"
+        description="Getting started with Edike is simple. Follow these easy steps to pay your child's school fees today with flexible repayment options."
+        canonical="https://edike.africa/how-it-works"
+      />
+      <div className="min-h-screen bg-background">
+        <Navbar />
       <main className="pt-20">
         {/* Page Header */}
         <section className="section-padding bg-muted/30">
@@ -103,7 +110,8 @@ const HowItWorksPage = () => {
         </section>
       </main>
       <Footer />
-    </div>
+      </div>
+    </>
   );
 };
 

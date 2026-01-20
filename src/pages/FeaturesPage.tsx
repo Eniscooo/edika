@@ -2,6 +2,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Features } from "@/components/sections/Features";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Footer } from "@/components/layout/Footer";
+import { SEO } from "@/components/SEO";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -9,8 +10,14 @@ import { ArrowRight } from "lucide-react";
 
 const FeaturesPage = () => {
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
+    <>
+      <SEO
+        title="Features & Benefits"
+        description="Discover why thousands of parents trust Edike for their children's education financing. Flexible plans, instant payments, and peace of mind."
+        canonical="https://edike.africa/features"
+      />
+      <div className="min-h-screen bg-background">
+        <Navbar />
       <main className="pt-20">
         {/* Page Header */}
         <section className="section-padding bg-muted/30">
@@ -67,7 +74,8 @@ const FeaturesPage = () => {
         </section>
       </main>
       <Footer />
-    </div>
+      </div>
+    </>
   );
 };
 

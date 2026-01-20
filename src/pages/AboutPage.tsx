@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { About } from "@/components/sections/About";
 import { Footer } from "@/components/layout/Footer";
+import { SEO } from "@/components/SEO";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -26,8 +27,14 @@ const values = [
 
 const AboutPage = () => {
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
+    <>
+      <SEO
+        title="About Us"
+        description="Learn about Edike Africa's mission to make quality education accessible to every African child through flexible school fee financing."
+        canonical="https://edike.africa/about"
+      />
+      <div className="min-h-screen bg-background">
+        <Navbar />
       <main className="pt-20">
         {/* Page Header */}
         <section className="section-padding bg-muted/30">
@@ -125,7 +132,8 @@ const AboutPage = () => {
         </section>
       </main>
       <Footer />
-    </div>
+      </div>
+    </>
   );
 };
 

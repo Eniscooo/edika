@@ -1,12 +1,19 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/layout/Footer";
+import { SEO } from "@/components/SEO";
 import { motion } from "framer-motion";
 
 const ContactPage = () => {
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
+    <>
+      <SEO
+        title="Contact Us"
+        description="Get in touch with Edike Africa. We're here to help you through every step of your school fee financing journey."
+        canonical="https://edike.africa/contact"
+      />
+      <div className="min-h-screen bg-background">
+        <Navbar />
       <main className="pt-20">
         {/* Page Header */}
         <section className="section-padding bg-muted/30">
@@ -30,7 +37,8 @@ const ContactPage = () => {
         <Contact />
       </main>
       <Footer />
-    </div>
+      </div>
+    </>
   );
 };
 
