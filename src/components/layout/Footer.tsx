@@ -9,13 +9,11 @@ const footerLinks = {
   ],
   company: [
     { label: "About Us", href: "/about" },
-    { label: "Contact", href: "/contact" },
-    { label: "Careers", href: "/contact" },
+    { label: "Contact", href: "/contact" }
   ],
   support: [
-    { label: "Help Center", href: "/contact" },
-    { label: "FAQs", href: "/contact" },
-    { label: "Contact Support", href: "/contact" },
+    { label: "FAQs", href: "/" },
+    { label: "Blog", href: "/" },
   ],
   legal: [
     { label: "Privacy Policy", href: "#" },
@@ -121,9 +119,9 @@ export const Footer = () => {
                 </a>
               </li>
               <li className="flex items-center gap-2 text-background/70">
-                <Phone size={16} />
-                <a href="tel:+2348012345678" className="hover:text-primary transition-colors">
-                  +234 801 234 5678
+                <Phone size={16} className="flex-shrink-0" />
+                <a href="tel:+2348012345678" className="hover:text-primary transition-colors whitespace-nowrap">
+                  +(234)7025000490
                 </a>
               </li>
               <li className="flex items-start gap-2 text-background/70">

@@ -112,12 +112,14 @@ export const Navbar = () => {
                         : "text-foreground hover:text-primary"
                     }`}
                   >
-                    <span className="relative z-10">{link.label}</span>
-                    <span
-                      className={`absolute bottom-0 left-0 h-0.5 bg-accent transition-all duration-300 ${
-                        isActive(link.href) ? "w-full" : "w-0 group-hover:w-full"
-                      }`}
-                    />
+                    <span className="relative inline-block z-10">
+                      {link.label}
+                      <span
+                        className={`absolute bottom-0 left-0 h-0.5 bg-accent transition-all duration-300 ${
+                          isActive(link.href) ? "w-full" : "w-0 group-hover:w-full"
+                        }`}
+                      />
+                    </span>
                   </Link>
                 ))}
                 <div className="flex flex-col gap-3 pt-4 border-t border-border mt-2">

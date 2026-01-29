@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { ArrowRight, Shield, Clock, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Stats } from "@/components/sections/Stats";
+import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
+import { useEffect, useState } from "react";
 import heroFamily from "@/assets/hero-family.jpg";
 
 const trustBadges = [
@@ -10,7 +12,29 @@ const trustBadges = [
   { icon: CheckCircle, label: "500+ schools" },
 ];
 
+const mockups = [
+  "/MOCK-UPS/Edike MockUp.svg",
+  "/MOCK-UPS/Edike MockUp (1).svg",
+  "/MOCK-UPS/Edike MockUp (2).svg",
+  "/MOCK-UPS/Edike MockUp (3).svg",
+  "/MOCK-UPS/Edike MockUp (4).svg",
+  "/MOCK-UPS/Edike MockUp (5).svg",
+];
+
 export const Hero = () => {
+  const [api, setApi] = useState<CarouselApi>();
+
+  useEffect(() => {
+    if (!api) {
+      return;
+    }
+
+    const interval = setInterval(() => {
+      api.scrollNext();
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [api]);
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-warm-gradient">
       {/* Background decorative elements */}
@@ -49,7 +73,7 @@ export const Hero = () => {
               className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6"
             >
               School fees shouldn't be a{" "}
-              <span className="text-primary">struggle</span>
+              <span className="text-primary">hassle</span>
             </motion.h1>
 
             {/* Subheadline */}
@@ -106,7 +130,7 @@ export const Hero = () => {
             </motion.div>
           </motion.div>
 
-          {/* Right Content - Hero Image */}
+          {/* Right Content - Hero Image with Small Mockup Carousel */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -114,23 +138,54 @@ export const Hero = () => {
             className="relative"
           >
             <div className="relative">
-              {/* Main Image */}
+              {/* Main Hero Image */}
               <div className="relative rounded-3xl overflow-hidden shadow-xl">
                 <img
                   src={heroFamily}
                   alt="Happy African mother and daughter celebrating education"
-                  className="w-full h-auto object-cover"
+                  className="w-full h-auto object-cover scale-110"
                 />
                 {/* Overlay gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
               </div>
+
+              {/* Small Mockup Carousel - Positioned on the side */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.7 }}
+                className="absolute top-4 -right-8 sm:top-6 sm:-right-10 md:-right-12 w-24 sm:w-32 md:w-40 lg:w-44 z-20 opacity-90"
+              >
+                <Carousel
+                  setApi={setApi}
+                  opts={{
+                    align: "center",
+                    loop: true,
+                  }}
+                  className="w-full"
+                >
+                  <CarouselContent>
+                    {mockups.map((mockup, index) => (
+                      <CarouselItem key={index} className="basis-full">
+                        <div className="relative overflow-hidden">
+                          <img
+                            src={mockup}
+                            alt={`Edike App Mockup ${index + 1}`}
+                            className="w-full h-auto object-contain"
+                          />
+                        </div>
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                </Carousel>
+              </motion.div>
 
               {/* Floating Stats Card */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.8 }}
-                className="absolute -bottom-4 left-4 sm:-bottom-6 sm:-left-6 bg-card rounded-2xl shadow-xl p-4 sm:p-5 border border-border"
+                className="absolute -bottom-4 left-4 sm:-bottom-6 sm:-left-6 bg-card rounded-2xl shadow-xl p-4 sm:p-5 border border-border z-10"
               >
                 <div className="flex items-center gap-3 sm:gap-4">
                   <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary/10 flex items-center justify-center">
@@ -148,7 +203,7 @@ export const Hero = () => {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 1 }}
-                className="absolute -top-2 right-4 sm:-top-4 sm:-right-4 bg-card rounded-2xl shadow-xl p-3 sm:p-4 border border-border"
+                className="absolute top-4 left-4 sm:top-6 sm:left-6 bg-card rounded-2xl shadow-xl p-3 sm:p-4 border border-border z-10"
               >
                 <div className="flex gap-0.5 sm:gap-1 mb-1 sm:mb-2">
                   {[...Array(5)].map((_, i) => (
@@ -171,33 +226,6 @@ export const Hero = () => {
           <Stats />
         </motion.div>
       </div>
-
-      {/* Scroll indicator between Hero and next section */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.4, duration: 0.6 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10"
-      >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="w-7 h-12 rounded-full border-2 border-primary/50 flex items-start justify-center p-2.5 bg-card/80 backdrop-blur-md shadow-lg hover:border-primary/70 transition-colors cursor-pointer"
-        >
-          <motion.div
-            animate={{ y: [0, 6, 0], opacity: [1, 0.3, 1] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="w-2 h-3 rounded-full bg-primary"
-          />
-        </motion.div>
-        <motion.div
-          animate={{ opacity: [0.5, 1, 0.5] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-muted-foreground font-medium"
-        >
-          Scroll
-        </motion.div>
-      </motion.div>
     </section>
   );
 };

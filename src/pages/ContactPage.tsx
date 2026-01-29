@@ -4,7 +4,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Footer } from "@/components/layout/Footer";
 import { SEO } from "@/components/SEO";
 import { motion } from "framer-motion";
-import contactHeroImage from "@/assets/david-geneugelijk-ycaYQ9qn2pE-unsplash.jpg";
+import contactHeroImage from "@/assets/ninthgrid-d6-bg-lCvZY-unsplash.jpg";
 
 const ContactPage = () => {
   return (
