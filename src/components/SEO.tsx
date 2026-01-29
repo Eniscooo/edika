@@ -11,7 +11,7 @@ interface SEOProps {
 }
 
 const defaultTitle = "Edike Africa | Pay School Fees Instantly, Repay Comfortably";
-const defaultDescription = "Edike helps African parents pay school fees instantly with flexible repayment plans. Keep your child in school while managing finances comfortably. Trusted by 10,000+ families.";
+const defaultDescription = "Edike helps African parents pay school fees instantly with flexible repayment plans. Keep your child in school while managing finances comfortably. Trusted by 3k+ families.";
 const defaultKeywords = "school fees, education financing, Nigeria, Africa, school fee loan, flexible payment, edtech, fintech";
 const defaultOgImage = "https://edike.africa/og-image.png";
 const siteUrl = "https://edike.africa";
@@ -80,4 +80,6 @@ export const SEO = ({
     </Helmet>
   );
 };
+
+
 

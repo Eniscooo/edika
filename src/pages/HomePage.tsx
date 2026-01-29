@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
+import { TrustedPartners } from "@/components/sections/TrustedPartners";
 import { Footer } from "@/components/layout/Footer";
 import { SEO } from "@/components/SEO";
 import { motion } from "framer-motion";
@@ -35,7 +36,7 @@ const HomePage = () => {
     <>
       <SEO
         title="Pay School Fees Instantly, Repay Comfortably"
-        description="Edike helps African parents pay school fees instantly with flexible repayment plans. Keep your child in school while managing finances comfortably. Trusted by 10,000+ families."
+        description="Edike helps African parents pay school fees instantly with flexible repayment plans. Keep your child in school while managing finances comfortably. Trusted by 3k+ families."
         canonical="https://edike.africa"
       />
       <div className="min-h-screen bg-background">
@@ -101,6 +102,9 @@ const HomePage = () => {
           </div>
         </section>
 
+        {/* Trusted Partners Section */}
+        <TrustedPartners />
+
         {/* Quick CTA Section */}
         <section className="section-padding bg-gradient-to-br from-primary to-teal-700">
           <div className="container-tight mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -117,8 +121,14 @@ const HomePage = () => {
                 Join thousands of parents who trust Edike to keep their children in school
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" className="bg-white text-primary hover:bg-white/90">
-                  Get Started
+                <Button size="lg" className="bg-white text-primary hover:bg-white/90" asChild>
+                  <a 
+                    href="https://apps.apple.com/ng/app/edike/id6463662009" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                  >
+                    Get Started
+                  </a>
                 </Button>
                 <Link to="/how-it-works">
                   <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">

@@ -32,8 +32,8 @@ export const Navbar = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
+      className={`fixed top-2 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled || isMobileMenuOpen
           ? "bg-card/95 backdrop-blur-lg shadow-medium py-3"
           : "bg-transparent py-5"
       }`}
@@ -51,21 +51,32 @@ export const Navbar = () => {
               <Link
                 key={link.label}
                 to={link.href}
-                className={`font-medium transition-colors duration-200 ${
+                className={`group relative font-medium transition-colors duration-200 ${
                   isActive(link.href)
                     ? "text-primary"
                     : "text-foreground/80 hover:text-primary"
                 }`}
               >
                 {link.label}
+                <span
+                  className={`absolute bottom-0 left-0 h-0.5 bg-accent transition-all duration-300 ${
+                    isActive(link.href) ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
+                />
               </Link>
             ))}
           </div>
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <Button variant="default" size="sm">
-              Get Started
+            <Button variant="default" size="sm" asChild>
+              <a 
+                href="https://apps.apple.com/ng/app/edike/id6463662009" 
+                target="_blank" 
+                rel="noopener noreferrer"
+              >
+                Get Started
+              </a>
             </Button>
           </div>
 
@@ -87,7 +98,7 @@ export const Navbar = () => {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3 }}
-              className="md:hidden mt-4 pb-4"
+              className="md:hidden mt-4 pb-4 overflow-hidden"
             >
               <div className="flex flex-col gap-4">
                 {navLinks.map((link) => (
@@ -95,18 +106,30 @@ export const Navbar = () => {
                     key={link.label}
                     to={link.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`font-medium transition-colors py-2 ${
+                    className={`group relative font-medium transition-colors py-2 px-1 block ${
                       isActive(link.href)
                         ? "text-primary"
-                        : "text-foreground/80 hover:text-primary"
+                        : "text-foreground hover:text-primary"
                     }`}
                   >
-                    {link.label}
+                    <span className="relative z-10">{link.label}</span>
+                    <span
+                      className={`absolute bottom-0 left-0 h-0.5 bg-accent transition-all duration-300 ${
+                        isActive(link.href) ? "w-full" : "w-0 group-hover:w-full"
+                      }`}
+                    />
                   </Link>
                 ))}
-                <div className="flex flex-col gap-3 pt-4 border-t border-border">
-                  <Button variant="default" className="w-full">
-                    Get Started
+                <div className="flex flex-col gap-3 pt-4 border-t border-border mt-2">
+                  <Button variant="default" className="w-full" asChild>
+                    <a 
+                      href="https://apps.apple.com/ng/app/edike/id6463662009" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      Get Started
+                    </a>
                   </Button>
                 </div>
               </div>

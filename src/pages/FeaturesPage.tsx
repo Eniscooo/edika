@@ -1,12 +1,14 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Features } from "@/components/sections/Features";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { PageHero } from "@/components/sections/PageHero";
 import { Footer } from "@/components/layout/Footer";
 import { SEO } from "@/components/SEO";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import featuresHeroImage from "@/assets/iwaria-inc-KqERg6JywDk-unsplash.jpg";
 
 const FeaturesPage = () => {
   return (
@@ -18,24 +20,14 @@ const FeaturesPage = () => {
       />
       <div className="min-h-screen bg-background">
         <Navbar />
-      <main className="pt-20">
-        {/* Page Header */}
-        <section className="section-padding bg-muted/30">
-          <div className="container-tight mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-                Features & Benefits
-              </h1>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Discover why thousands of parents trust Edike for their children's education financing.
-              </p>
-            </motion.div>
-          </div>
-        </section>
+      <main>
+        {/* Page Hero */}
+        <PageHero
+          title="Features & Benefits"
+          description="Discover why thousands of parents trust Edike for their children's education financing."
+          image={featuresHeroImage}
+          imageAlt="Edike Features & Benefits"
+        />
 
         {/* Features Section */}
         <Features />
@@ -59,9 +51,15 @@ const FeaturesPage = () => {
                 Join thousands of satisfied parents who have found a better way to manage school fees.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" className="bg-white text-primary hover:bg-white/90">
-                  Get Started Today
-                  <ArrowRight className="ml-2 w-4 h-4" />
+                <Button size="lg" className="bg-white text-primary hover:bg-white/90" asChild>
+                  <a 
+                    href="https://apps.apple.com/ng/app/edike/id6463662009" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                  >
+                    Get Started Today
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </a>
                 </Button>
                 <Link to="/contact">
                   <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">

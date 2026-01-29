@@ -115,9 +115,15 @@ export const Contact = () => {
               <p className="text-primary-foreground/80 mb-6">
                 Join thousands of parents who trust Edike
               </p>
-              <Button variant="heroOutline" size="lg" className="w-full sm:w-auto">
-                Start Your Application
-                <ArrowRight className="ml-2 w-5 h-5" />
+              <Button variant="heroOutline" size="lg" className="w-full sm:w-auto" asChild>
+                <a 
+                  href="https://apps.apple.com/ng/app/edike/id6463662009" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                >
+                  Start Your Application
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </a>
               </Button>
             </motion.div>
           </motion.div>

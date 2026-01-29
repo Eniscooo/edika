@@ -30,10 +30,10 @@ const testimonials = [
 ];
 
 const stats = [
-  { value: 10000, suffix: "+", label: "Families Helped" },
+  { value: 3, suffix: "k+", label: "Customers" },
+  { value: 500, suffix: "M+", label: "School fees paid", prefix: "₦" },
   { value: 500, suffix: "+", label: "Partner Schools" },
-  { value: 2.5, suffix: "B+", label: "Naira Funded", prefix: "₦" },
-  { value: 4.9, suffix: "/5", label: "Parent Rating" },
+  { value: 4.9, suffix: "/5", label: "Parents/School Rating" },
 ];
 
 function AnimatedCounter({

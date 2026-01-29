@@ -1,11 +1,13 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { About } from "@/components/sections/About";
+import { PageHero } from "@/components/sections/PageHero";
 import { Footer } from "@/components/layout/Footer";
 import { SEO } from "@/components/SEO";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ArrowRight, Users, Target, Lightbulb } from "lucide-react";
+import aboutHeroImage from "@/assets/david-geneugelijk-CXa6E3krENE-unsplash.jpg";
 
 const values = [
   {
@@ -35,24 +37,14 @@ const AboutPage = () => {
       />
       <div className="min-h-screen bg-background">
         <Navbar />
-      <main className="pt-20">
-        {/* Page Header */}
-        <section className="section-padding bg-muted/30">
-          <div className="container-tight mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-                About Edike Africa
-              </h1>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                We believe every child deserves continuous education, regardless of their family's financial situation.
-              </p>
-            </motion.div>
-          </div>
-        </section>
+      <main>
+        {/* Page Hero */}
+        <PageHero
+          title="About Edike Africa"
+          description="We believe every child deserves continuous education, regardless of their family's financial situation."
+          image={aboutHeroImage}
+          imageAlt="About Edike Africa - Education for every child"
+        />
 
         {/* About Section */}
         <About />
@@ -115,12 +107,16 @@ const AboutPage = () => {
                 Be part of a community that's transforming education financing in Africa.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link to="/calculator">
-                  <Button size="lg">
+                <Button size="lg" asChild>
+                  <a 
+                    href="https://apps.apple.com/ng/app/edike/id6463662009" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                  >
                     Get Started
                     <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
-                </Link>
+                  </a>
+                </Button>
                 <Link to="/contact">
                   <Button variant="outline" size="lg">
                     Contact Us

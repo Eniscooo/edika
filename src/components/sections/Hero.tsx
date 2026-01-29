@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Shield, Clock, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Stats } from "@/components/sections/Stats";
 import heroFamily from "@/assets/hero-family.jpg";
 
 const trustBadges = [
@@ -36,7 +37,7 @@ export const Hero = () => {
             >
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               <span className="text-sm font-medium text-primary">
-                Trusted by 10,000+ African families
+                Trusted by 3k+ African families
               </span>
             </motion.div>
 
@@ -69,9 +70,20 @@ export const Hero = () => {
               transition={{ delay: 0.5 }}
               className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10"
             >
-              <Button variant="hero" size="lg" className="group">
-                Get Started
-                <ArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
+              <Button 
+                variant="hero" 
+                size="lg" 
+                className="group"
+                asChild
+              >
+                <a 
+                  href="https://apps.apple.com/ng/app/edike/id6463662009" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                >
+                  Get Started
+                  <ArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
+                </a>
               </Button>
               <Button variant="outline" size="lg">
                 See How It Works
@@ -125,7 +137,7 @@ export const Hero = () => {
                     <CheckCircle className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
                   </div>
                   <div>
-                    <p className="text-xl sm:text-2xl font-bold text-foreground">₦2.5B+</p>
+                    <p className="text-xl sm:text-2xl font-bold text-foreground">₦500M+</p>
                     <p className="text-xs sm:text-sm text-muted-foreground">Fees paid for families</p>
                   </div>
                 </div>
@@ -148,21 +160,42 @@ export const Hero = () => {
             </div>
           </motion.div>
         </div>
+
+        {/* Stats Section at bottom */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.0, duration: 0.6 }}
+          className="mt-12 lg:mt-16"
+        >
+          <Stats />
+        </motion.div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Scroll indicator between Hero and next section */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1.4, duration: 0.6 }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10"
       >
         <motion.div
           animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex items-start justify-center p-2"
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="w-7 h-12 rounded-full border-2 border-primary/50 flex items-start justify-center p-2.5 bg-card/80 backdrop-blur-md shadow-lg hover:border-primary/70 transition-colors cursor-pointer"
         >
-          <div className="w-1.5 h-3 rounded-full bg-primary" />
+          <motion.div
+            animate={{ y: [0, 6, 0], opacity: [1, 0.3, 1] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            className="w-2 h-3 rounded-full bg-primary"
+          />
+        </motion.div>
+        <motion.div
+          animate={{ opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs text-muted-foreground font-medium"
+        >
+          Scroll
         </motion.div>
       </motion.div>
     </section>

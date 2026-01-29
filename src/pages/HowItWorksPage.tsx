@@ -1,11 +1,13 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { HowItWorks } from "@/components/sections/HowItWorks";
+import { PageHero } from "@/components/sections/PageHero";
 import { Footer } from "@/components/layout/Footer";
 import { SEO } from "@/components/SEO";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import howItWorksHeroImage from "@/assets/sushanta-rokka-zLbYAAz6F4U-unsplash.jpg";
 
 const requirements = [
   "Be a Nigerian resident",
@@ -25,24 +27,14 @@ const HowItWorksPage = () => {
       />
       <div className="min-h-screen bg-background">
         <Navbar />
-      <main className="pt-20">
-        {/* Page Header */}
-        <section className="section-padding bg-muted/30">
-          <div className="container-tight mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <h1 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-                How Edike Works
-              </h1>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Getting started with Edike is simple. Follow these easy steps to pay your child's school fees today.
-              </p>
-            </motion.div>
-          </div>
-        </section>
+      <main>
+        {/* Page Hero */}
+        <PageHero
+          title="How Edike Works"
+          description="Getting started with Edike is simple. Follow these easy steps to pay your child's school fees today."
+          image={howItWorksHeroImage}
+          imageAlt="How Edike Works - Simple steps to pay school fees"
+        />
 
         {/* Main How It Works Section */}
         <HowItWorks />
@@ -94,9 +86,15 @@ const HowItWorksPage = () => {
                   Start your application today and get your child's school fees paid within 24 hours.
                 </p>
                 <div className="space-y-4">
-                  <Button className="w-full" size="lg">
-                    Get Started
-                    <ArrowRight className="ml-2 w-4 h-4" />
+                  <Button className="w-full" size="lg" asChild>
+                    <a 
+                      href="https://apps.apple.com/ng/app/edike/id6463662009" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                    >
+                      Get Started
+                      <ArrowRight className="ml-2 w-4 h-4" />
+                    </a>
                   </Button>
                   <Link to="/contact" className="block">
                     <Button variant="outline" className="w-full" size="lg">
