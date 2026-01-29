@@ -43,18 +43,6 @@ export const Footer = () => {
               Empowering African families with flexible school fee financing. 
               Education shouldn't wait.
             </p>
-            <div className="flex gap-4">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
-                >
-                  <social.icon size={18} />
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Product Links */}
@@ -129,6 +117,18 @@ export const Footer = () => {
                 <span>Lagos, Nigeria</span>
               </li>
             </ul>
+            <div className="flex gap-4 mt-6">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  aria-label={social.label}
+                  className="w-10 h-10 rounded-full bg-background/10 flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
+                >
+                  <social.icon size={18} />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
 
