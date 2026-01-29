@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { MessageCircle, Mail, Phone, MapPin, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { getAppStoreUrl } from "@/utils/appStore";
 
 const contactMethods = [
   {
@@ -117,7 +118,7 @@ export const Contact = () => {
               </p>
               <Button variant="heroOutline" size="lg" className="w-full sm:w-auto" asChild>
                 <a 
-                  href="https://apps.apple.com/ng/app/edike/id6463662009" 
+                  href={getAppStoreUrl()} 
                   target="_blank" 
                   rel="noopener noreferrer"
                 >

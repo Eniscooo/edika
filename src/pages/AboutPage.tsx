@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ArrowRight, Users, Target, Lightbulb } from "lucide-react";
 import aboutHeroImage from "@/assets/david-geneugelijk-CXa6E3krENE-unsplash.jpg";
+import { getAppStoreUrl } from "@/utils/appStore";
 
 const values = [
   {
@@ -109,7 +110,7 @@ const AboutPage = () => {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild>
                   <a 
-                    href="https://apps.apple.com/ng/app/edike/id6463662009" 
+                    href={getAppStoreUrl()} 
                     target="_blank" 
                     rel="noopener noreferrer"
                   >

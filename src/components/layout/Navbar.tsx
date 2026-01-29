@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "react-router-dom";
 import edikeLogo from "@/assets/edike-logo.png";
+import { getAppStoreUrl } from "@/utils/appStore";
 
 const navLinks = [
   { label: "How It Works", href: "/how-it-works" },
@@ -71,7 +72,7 @@ export const Navbar = () => {
           <div className="hidden md:flex items-center gap-3">
             <Button variant="default" size="sm" asChild>
               <a 
-                href="https://apps.apple.com/ng/app/edike/id6463662009" 
+                href={getAppStoreUrl()}
                 target="_blank" 
                 rel="noopener noreferrer"
               >
@@ -125,7 +126,7 @@ export const Navbar = () => {
                 <div className="flex flex-col gap-3 pt-4 border-t border-border mt-2">
                   <Button variant="default" className="w-full" asChild>
                     <a 
-                      href="https://apps.apple.com/ng/app/edike/id6463662009" 
+                      href={getAppStoreUrl()}
                       target="_blank" 
                       rel="noopener noreferrer"
                       onClick={() => setIsMobileMenuOpen(false)}

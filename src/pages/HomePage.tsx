@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Shield, Clock, School, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { getAppStoreUrl } from "@/utils/appStore";
 
 const quickFeatures = [
   {
@@ -123,7 +124,7 @@ const HomePage = () => {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" className="bg-white text-primary hover:bg-white/90" asChild>
                   <a 
-                    href="https://apps.apple.com/ng/app/edike/id6463662009" 
+                    href={getAppStoreUrl()}
                     target="_blank" 
                     rel="noopener noreferrer"
                   >

@@ -4,7 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Stats } from "@/components/sections/Stats";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import heroFamily from "@/assets/hero-family.jpg";
+import { getAppStoreUrl } from "@/utils/appStore";
 
 const trustBadges = [
   { icon: Shield, label: "Bank-level security" },
@@ -101,16 +103,18 @@ export const Hero = () => {
                 asChild
               >
                 <a 
-                  href="https://apps.apple.com/ng/app/edike/id6463662009" 
+                  href={getAppStoreUrl()}
                   target="_blank" 
                   rel="noopener noreferrer"
                 >
-                  Get Started
-                  <ArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
+                Get Started
+                <ArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
                 </a>
               </Button>
-              <Button variant="outline" size="lg">
-                See How It Works
+              <Button variant="outline" size="lg" asChild>
+                <Link to="/how-it-works">
+                  See How It Works
+                </Link>
               </Button>
             </motion.div>
 
@@ -214,7 +218,7 @@ export const Hero = () => {
               </motion.div>
             </div>
           </motion.div>
-        </div>
+      </div>
 
         {/* Stats Section at bottom */}
         <motion.div

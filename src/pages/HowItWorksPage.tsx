@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import howItWorksHeroImage from "@/assets/rewired-digital-_rEnjWQXFcA-unsplash.jpg";
+import { getAppStoreUrl } from "@/utils/appStore";
 
 const requirements = [
   "Be a Nigerian resident",
@@ -88,7 +89,7 @@ const HowItWorksPage = () => {
                 <div className="space-y-4">
                   <Button className="w-full" size="lg" asChild>
                     <a 
-                      href="https://apps.apple.com/ng/app/edike/id6463662009" 
+                      href={getAppStoreUrl()} 
                       target="_blank" 
                       rel="noopener noreferrer"
                     >
