@@ -25,6 +25,12 @@ const mockups = [
 
 export const Hero = () => {
   const [api, setApi] = useState<CarouselApi>();
+  const [appStoreUrl, setAppStoreUrl] = useState<string>("https://apps.apple.com/ng/app/edike/id6463662009");
+
+  useEffect(() => {
+    // Set app store URL on client side
+    setAppStoreUrl(getAppStoreUrl());
+  }, []);
 
   useEffect(() => {
     if (!api) {
@@ -45,109 +51,22 @@ export const Hero = () => {
         <div className="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-accent/5 blur-3xl" />
       </div>
 
-      <div className="container-tight mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center lg:text-left"
-          >
-            {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-light border border-primary/20 mb-6"
-            >
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-sm font-medium text-primary">
-                Trusted by 3k+ African families
-              </span>
-            </motion.div>
-
-            {/* Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6"
-            >
-              School fees shouldn't be a{" "}
-              <span className="text-primary">hassle</span>
-            </motion.h1>
-
-            {/* Subheadline */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-xl mx-auto lg:mx-0"
-            >
-              Pay school fees instantly and repay comfortably over time. Keep
-              your child in school while managing your finances with ease.
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10"
-            >
-              <Button 
-                variant="hero" 
-                size="lg" 
-                className="group"
-                asChild
-              >
-                <a 
-                  href={getAppStoreUrl()}
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                >
-                Get Started
-                <ArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
-                </a>
-              </Button>
-              <Button variant="outline" size="lg" asChild>
-                <Link to="/how-it-works">
-                  See How It Works
-                </Link>
-              </Button>
-            </motion.div>
-
-            {/* Trust Badges */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="flex flex-wrap gap-6 justify-center lg:justify-start"
-            >
-              {trustBadges.map((badge, index) => (
-                <div key={index} className="flex items-center gap-2 text-muted-foreground">
-                  <badge.icon className="w-5 h-5 text-primary" />
-                  <span className="text-sm font-medium">{badge.label}</span>
-                </div>
-              ))}
-            </motion.div>
-          </motion.div>
-
-          {/* Right Content - Hero Image with Small Mockup Carousel */}
+      <div className="container-tight mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 pb-12 sm:pb-16">
+        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
+          {/* Right Content - Hero Image with Small Mockup Carousel (First on mobile) */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="relative"
+            className="order-1 lg:order-2 relative"
           >
             <div className="relative">
               {/* Main Hero Image */}
-              <div className="relative rounded-3xl overflow-hidden shadow-xl">
+              <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl">
                 <img
                   src={heroFamily}
                   alt="Happy African mother and daughter celebrating education"
-                  className="w-full h-auto object-cover scale-110"
+                  className="w-full h-auto object-cover scale-105"
                 />
                 {/* Overlay gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
@@ -158,7 +77,7 @@ export const Hero = () => {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.7 }}
-                className="absolute top-4 -right-8 sm:top-6 sm:-right-10 md:-right-12 w-24 sm:w-32 md:w-40 lg:w-44 z-20 opacity-90"
+                className="absolute top-2 right-2 sm:top-4 sm:right-4 md:top-6 md:right-6 w-16 sm:w-24 md:w-32 lg:w-40 z-20"
               >
                 <Carousel
                   setApi={setApi}
@@ -189,14 +108,14 @@ export const Hero = () => {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.8 }}
-                className="absolute -bottom-4 left-4 sm:-bottom-6 sm:-left-6 bg-card rounded-2xl shadow-xl p-4 sm:p-5 border border-border z-10"
+                className="absolute -bottom-2 left-2 sm:-bottom-4 sm:left-4 md:-bottom-6 md:-left-6 bg-card rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-4 md:p-5 border border-border z-10"
               >
-                <div className="flex items-center gap-3 sm:gap-4">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                    <CheckCircle className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
+                <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                    <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-primary" />
                   </div>
                   <div>
-                    <p className="text-xl sm:text-2xl font-bold text-foreground">₦500M+</p>
+                    <p className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold text-foreground">₦500M+</p>
                     <p className="text-xs sm:text-sm text-muted-foreground">Fees paid for families</p>
                   </div>
                 </div>
@@ -207,25 +126,125 @@ export const Hero = () => {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 1 }}
-                className="absolute top-4 left-4 sm:top-6 sm:left-6 bg-card rounded-2xl shadow-xl p-3 sm:p-4 border border-border z-10"
+                className="absolute top-2 left-2 sm:top-4 sm:left-4 md:top-6 md:left-6 bg-card rounded-xl sm:rounded-2xl shadow-xl p-2 sm:p-3 md:p-4 border border-border z-10"
               >
                 <div className="flex gap-0.5 sm:gap-1 mb-1 sm:mb-2">
                   {[...Array(5)].map((_, i) => (
-                    <span key={i} className="text-accent text-base sm:text-lg">★</span>
+                    <span key={i} className="text-accent text-xs sm:text-sm md:text-base lg:text-lg">★</span>
                   ))}
                 </div>
                 <p className="text-xs sm:text-sm font-medium text-foreground">4.9/5 from parents</p>
               </motion.div>
             </div>
           </motion.div>
-      </div>
+
+          {/* Left Content (Second on mobile) */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            className="order-2 lg:order-1 text-center lg:text-left mt-6 lg:mt-0 relative z-10"
+          >
+            {/* Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-teal-light border border-primary/20 mb-4 sm:mb-6"
+            >
+              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-primary animate-pulse" />
+              <span className="text-xs sm:text-sm font-medium text-primary">
+                Trusted by 3k+ African families
+              </span>
+            </motion.div>
+
+            {/* Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4 sm:mb-6"
+            >
+              School fees shouldn't be a{" "}
+              <span className="text-primary">hassle</span>
+            </motion.h1>
+
+            {/* Subheadline */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="text-base sm:text-lg md:text-xl text-muted-foreground mb-6 sm:mb-8 max-w-xl mx-auto lg:mx-0 px-2 sm:px-0"
+            >
+              Pay school fees instantly and repay comfortably over time. Keep
+              your child in school while managing your finances with ease.
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start mb-6 sm:mb-10 relative z-20"
+            >
+              <Button 
+                variant="hero" 
+                size="lg" 
+                className="group pointer-events-auto"
+                asChild
+              >
+                <a 
+                  href={appStoreUrl || "https://apps.apple.com/ng/app/edike/id6463662009"}
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  onClick={(e) => {
+                    // Fallback if href is not set
+                    if (!appStoreUrl) {
+                      e.preventDefault();
+                      const url = getAppStoreUrl();
+                      window.open(url, "_blank", "noopener,noreferrer");
+                    }
+                  }}
+                >
+                Get Started
+                <ArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
+                </a>
+              </Button>
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="pointer-events-auto"
+                asChild
+              >
+                <Link to="/how-it-works">
+                  See How It Works
+                </Link>
+              </Button>
+            </motion.div>
+
+            {/* Trust Badges */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+              className="flex flex-wrap gap-4 sm:gap-6 justify-center lg:justify-start"
+            >
+              {trustBadges.map((badge, index) => (
+                <div key={index} className="flex items-center gap-1.5 sm:gap-2 text-muted-foreground">
+                  <badge.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
+                  <span className="text-xs sm:text-sm font-medium">{badge.label}</span>
+                </div>
+              ))}
+            </motion.div>
+          </motion.div>
+        </div>
 
         {/* Stats Section at bottom */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.0, duration: 0.6 }}
-          className="mt-12 lg:mt-16"
+          className="mt-8 sm:mt-12 lg:mt-16"
         >
           <Stats />
         </motion.div>

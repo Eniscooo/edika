@@ -16,6 +16,8 @@ const HowItWorksPage = lazy(() => import("./pages/HowItWorksPage"));
 const FeaturesPage = lazy(() => import("./pages/FeaturesPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
+const FAQPage = lazy(() => import("./pages/FAQPage"));
+const BlogPage = lazy(() => import("./pages/BlogPage"));
 
 // Configure QueryClient with proper defaults
 const queryClient = new QueryClient({
@@ -54,6 +56,8 @@ const App = () => (
                 <Route path="/features" element={<FeaturesPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/contact" element={<ContactPage />} />
+                <Route path="/faqs" element={<FAQPage />} />
+                <Route path="/blog" element={<BlogPage />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
