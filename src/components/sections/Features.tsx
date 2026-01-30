@@ -75,11 +75,11 @@ export const Features = () => {
             Why Choose Edike
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Benefits that make a <span className="text-primary">difference</span>
+            Transformative Benefits, <span className="text-primary">Crafted for Excellence</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            We've designed every feature with one goal: to take the stress out
-            of school fees so you can focus on your child's future.
+            Every feature is meticulously designed to elevate your experience, transforming the complexity of education financing into seamless simplicity. 
+            Experience the freedom to invest in your child's future without compromise.
           </p>
         </motion.div>
 
