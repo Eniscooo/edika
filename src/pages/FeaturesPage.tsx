@@ -16,7 +16,7 @@ const FeaturesPage = () => {
     <>
       <SEO
         title="Why Choose Edike"
-        description="Discover why thousands of parents trust Edike for their children's education financing. Flexible plans, instant payments, and peace of mind."
+        description="Discover why thousands of parents trust Edike for their children's education financing. Flexible plans, lightning-fast payments, and peace of mind."
         canonical="https://edike.africa/features"
       />
       <div className="min-h-screen bg-background">

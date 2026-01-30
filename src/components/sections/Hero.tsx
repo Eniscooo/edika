@@ -10,7 +10,7 @@ import { getAppStoreUrl } from "@/utils/appStore";
 
 const trustBadges = [
   { icon: Shield, label: "Enterprise-grade security" },
-  { icon: Clock, label: "Instant payments" },
+  { icon: Clock, label: "Lightning-fast payments" },
   { icon: CheckCircle, label: "500+ schools" },
 ];
 
