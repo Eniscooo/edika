@@ -72,7 +72,7 @@ const faqs = [
     questions: [
       {
         question: "Is my data secure?",
-        answer: "Absolutely. We use bank-level security to protect your personal and financial information. All data is encrypted in transit and at rest. We never share your information with third parties without your consent."
+        answer: "Absolutely. We employ enterprise-grade security protocols to safeguard your personal and financial information. All data is encrypted in transit and at rest using advanced encryption standards. We never share your information with third parties without your explicit consent."
       },
       {
         question: "How is my privacy protected?",

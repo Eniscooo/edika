@@ -9,7 +9,7 @@ import heroFamily from "@/assets/hero-family.jpg";
 import { getAppStoreUrl } from "@/utils/appStore";
 
 const trustBadges = [
-  { icon: Shield, label: "Bank-level security" },
+  { icon: Shield, label: "Enterprise-grade security" },
   { icon: Clock, label: "Instant payments" },
   { icon: CheckCircle, label: "500+ schools" },
 ];

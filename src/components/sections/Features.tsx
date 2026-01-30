@@ -37,7 +37,7 @@ const features = [
     icon: Lock,
     title: "Secure, transparent, and parent-friendly",
     description:
-      "Bank-level encryption protects your data. Clear terms with no hidden fees or surprises.",
+      "Advanced encryption protocols protect your data. Clear terms with no hidden fees or surprises.",
     color: "bg-warm-orange-light",
     iconColor: "text-accent",
   },

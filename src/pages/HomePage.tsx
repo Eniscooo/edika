@@ -13,7 +13,7 @@ const quickFeatures = [
   {
     icon: Shield,
     title: "Secure & Trusted",
-    description: "Bank-level security for your peace of mind",
+    description: "Enterprise-grade security for your peace of mind",
   },
   {
     icon: Clock,
