@@ -10,7 +10,7 @@ const navLinks = [
   { label: "How It Works", href: "/how-it-works" },
   { label: "Features", href: "/features" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Get in Touch", href: "/contact" },
 ];
 
 export const Navbar = () => {
