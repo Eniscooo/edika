@@ -6,6 +6,7 @@ import dojahLogo from "@/assets/dojah.logo.svg";
 import paystackLogo from "@/assets/Paystack-logo.png";
 import tremiLogo from "@/assets/tremi-logo.svg";
 import img7525 from "@/assets/IMG_7525.jpg";
+import competenceLogo from "@/assets/Competence-Logo.jpg";
 
 const partners = [
   { 
@@ -37,6 +38,12 @@ const partners = [
     logo: img7525, 
     url: "https://badijtech.com.ng/",
     colored: true 
+  },
+  { 
+    name: "Competence Asset Management", 
+    logo: competenceLogo, 
+    url: "https://competenceassetmanagers.com/",
+    colored: false 
   },
 ];
 

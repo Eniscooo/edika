@@ -71,9 +71,6 @@ export const Features = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-warm-orange-light text-accent text-sm font-semibold mb-4">
-            Why Choose Edike
-          </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
             Transformative Benefits, <span className="text-primary">Crafted for Excellence</span>
           </h2>

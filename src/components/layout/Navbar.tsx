@@ -8,7 +8,7 @@ import { getAppStoreUrl } from "@/utils/appStore";
 
 const navLinks = [
   { label: "How It Works", href: "/how-it-works" },
-  { label: "Solutions", href: "/features" },
+  { label: "Why Choose Edike", href: "/features" },
   { label: "About", href: "/about" },
   { label: "Get in Touch", href: "/contact" },
 ];
