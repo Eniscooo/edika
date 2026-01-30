@@ -77,7 +77,7 @@ export const Hero = () => {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.7 }}
-                className="absolute top-2 right-2 sm:top-4 sm:right-4 md:top-6 md:right-6 w-16 sm:w-24 md:w-32 lg:w-40 z-20"
+                className="absolute top-2 right-2 sm:top-4 sm:right-4 md:top-6 md:right-6 w-28 sm:w-24 md:w-32 lg:w-40 z-20"
               >
                 <Carousel
                   setApi={setApi}
