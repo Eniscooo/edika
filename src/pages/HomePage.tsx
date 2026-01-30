@@ -59,7 +59,9 @@ const HomePage = () => {
                 Why Parents Choose Edike
               </h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                We've helped thousands of families keep their children in school
+                Empowering thousands of families across Nigeria to unlock their children's educational potential. 
+                Together with <a href="https://edikefoundation.com/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold">Edike Foundation</a>, 
+                we're transforming lives through accessible education financing.
               </p>
             </motion.div>
 
