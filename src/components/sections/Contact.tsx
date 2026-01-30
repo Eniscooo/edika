@@ -39,9 +39,6 @@ export const Contact = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-warm-orange-light text-accent text-sm font-semibold mb-4">
-              Get In Touch
-            </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
               We're here to <span className="text-primary">help</span>
             </h2>
