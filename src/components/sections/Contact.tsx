@@ -9,7 +9,7 @@ const contactMethods = [
     title: "WhatsApp",
     description: "Chat with us directly",
     action: "Start Chat",
-    href: "https://wa.me/2348012345678",
+    href: "https://wa.me/2347025000490",
   },
   {
     icon: Mail,
@@ -21,9 +21,9 @@ const contactMethods = [
   {
     icon: Phone,
     title: "Phone",
-    description: "+234 801 234 5678",
+    description: "+(234)7025000490",
     action: "Call Us",
-    href: "tel:+2348012345678",
+    href: "tel:+2347025000490",
   },
 ];
 

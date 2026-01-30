@@ -108,7 +108,7 @@ export const Footer = () => {
               </li>
               <li className="flex items-center gap-2 text-background/70">
                 <Phone size={16} className="flex-shrink-0" />
-                <a href="tel:+2348012345678" className="hover:text-primary transition-colors whitespace-nowrap">
+                <a href="tel:+2347025000490" className="hover:text-primary transition-colors whitespace-nowrap">
                   +(234)7025000490
                 </a>
               </li>
