@@ -15,7 +15,7 @@ const FeaturesPage = () => {
   return (
     <>
       <SEO
-        title="Features & Benefits"
+        title="Solutions & Benefits"
         description="Discover why thousands of parents trust Edike for their children's education financing. Flexible plans, instant payments, and peace of mind."
         canonical="https://edike.africa/features"
       />
@@ -24,10 +24,10 @@ const FeaturesPage = () => {
       <main>
         {/* Page Hero */}
         <PageHero
-          title="Features & Benefits"
+          title="Solutions & Benefits"
           description="Discover why thousands of parents trust Edike for their children's education financing."
           image={featuresHeroImage}
-          imageAlt="Edike Features & Benefits"
+          imageAlt="Edike Solutions & Benefits"
         />
 
         {/* Features Section */}

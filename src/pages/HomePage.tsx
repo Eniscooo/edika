@@ -97,7 +97,7 @@ const HomePage = () => {
             >
               <Link to="/features">
                 <Button variant="outline" size="lg" className="group">
-                  Explore All Features
+                  Explore All Solutions
                   <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
