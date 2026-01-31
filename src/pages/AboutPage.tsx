@@ -6,7 +6,7 @@ import { SEO } from "@/components/SEO";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { ArrowRight, Users, Target, Lightbulb, Award, TrendingUp, Calendar, MapPin, Download } from "lucide-react";
+import { ArrowRight, Users, Target, Lightbulb, Award, MapPin } from "lucide-react";
 import aboutHeroImage from "@/assets/david-geneugelijk-CXa6E3krENE-unsplash.jpg";
 import { getAppStoreUrl } from "@/utils/appStore";
 
@@ -130,92 +130,6 @@ const AboutPage = () => {
                   </li>
                 </ul>
               </motion.div>
-            </div>
-          </div>
-        </section>
-
-        {/* Growth Timeline */}
-        <section className="section-padding bg-background">
-          <div className="container-tight mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-12"
-            >
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
-                Our Growth Timeline
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Key milestones in our journey to transform education financing
-              </p>
-            </motion.div>
-
-            <div className="space-y-8">
-              {[
-                {
-                  period: "January 2023",
-                  title: "Product Launch",
-                  description: "Launched in Nigeria with N4.6M in school fees paid for the term",
-                  icon: Calendar,
-                },
-                {
-                  period: "April 2023",
-                  title: "Regional Expansion",
-                  description: "Incorporated in Kenya and South Africa. N17M in school fees paid (240% growth)",
-                  icon: MapPin,
-                },
-                {
-                  period: "August 2023",
-                  title: "Mobile App Launch",
-                  description: "Developed and launched our mobile app. School fees paid in Kenya",
-                  icon: Download,
-                },
-                {
-                  period: "September 2023",
-                  title: "Rapid Growth",
-                  description: "N34M in school fees paid for 1st term 23/24 session. Over 200 users registered. ~N54M disbursed in 2023",
-                  icon: TrendingUp,
-                },
-                {
-                  period: "September 2024",
-                  title: "Continuing Impact",
-                  description: "~N124M in school fees paid in 2024. 1,000 app downloads on Android and iOS stores. Incorporated in Rwanda",
-                  icon: Award,
-                },
-              ].map((milestone, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="flex gap-6"
-                >
-                  <div className="flex-shrink-0">
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                      <milestone.icon className="w-6 h-6 text-primary" />
-                    </div>
-                    {index < 4 && (
-                      <div className="w-0.5 h-full bg-border ml-6 mt-2" />
-                    )}
-                  </div>
-                  <div className="flex-1 pb-8">
-                    <div className="flex items-center gap-3 mb-2">
-                      <span className="text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
-                        {milestone.period}
-                      </span>
-                    </div>
-                    <h3 className="text-xl font-bold text-foreground mb-2">
-                      {milestone.title}
-                    </h3>
-                    <p className="text-muted-foreground">
-                      {milestone.description}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
             </div>
           </div>
         </section>
