@@ -19,10 +19,10 @@ export const FoundationPopup = () => {
         sessionStorage.setItem("foundation-popup-shown", "true");
       }, 5000);
 
-      // Auto-hide after 3 seconds of being visible
+      // Auto-hide after 10 seconds of being visible
       const hideTimer = setTimeout(() => {
         setIsVisible(false);
-      }, 8000); // 5 seconds delay + 3 seconds visible
+      }, 15000); // 5 seconds delay + 10 seconds visible
 
       return () => {
         clearTimeout(showTimer);
