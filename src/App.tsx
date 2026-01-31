@@ -8,6 +8,7 @@ import { lazy, Suspense } from "react";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { FoundationPopup } from "@/components/FoundationPopup";
 import HomePage from "./pages/HomePage";
 import NotFound from "./pages/NotFound";
 
@@ -49,6 +50,7 @@ const App = () => (
           <BrowserRouter>
             <ScrollToTop />
             <WhatsAppFloat />
+            <FoundationPopup />
             <Suspense fallback={<LoadingFallback />}>
               <Routes>
                 <Route path="/" element={<HomePage />} />
