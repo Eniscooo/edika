@@ -4,21 +4,21 @@ import { Target, Heart, Sparkles } from "lucide-react";
 const values = [
   {
     icon: Target,
-    title: "Our Mission",
+    title: "Our Vision",
     description:
-      "To remove financial barriers to education so that every African child can access quality schooling, regardless of their family's immediate financial situation.",
+      "To become the leading provider of education financing solutions in Africa.",
   },
   {
     icon: Heart,
-    title: "Our Promise",
+    title: "Our Mission",
     description:
-      "We treat every parent with dignity and respect. Your financial situation is temporary, but your child's education is forever. We're here to bridge that gap.",
+      "To enable stakeholders to invest in education through affordable financial solutions for a better future.",
   },
   {
     icon: Sparkles,
-    title: "Our Vision",
+    title: "Our Promise",
     description:
-      "A future where no child in Africa misses school because of unpaid fees. Where education is truly accessible to all, and parents can breathe easier.",
+      "We treat every parent with dignity and respect. Your financial situation is temporary, but your child's education is forever. We're here to bridge that gap.",
   },
 ];
 
@@ -43,15 +43,10 @@ export const About = () => {
             </h2>
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                Every term, millions of African parents face the same challenge:
-                how to pay school fees while managing other financial
-                responsibilities. The pressure is real. The worry keeps you up
-                at night.
+                Edike is an education financing & technology solution designed to provide affordable education financing and technology solutions that ensure every child in Africa has access to quality education.
               </p>
               <p>
-                Edike was born from this understanding. We've seen parents
-                struggle, we've felt that stress ourselves, and we decided to
-                build a solution that actually helps.
+                Launched to address education funding gaps in Africa, we commenced operations in Nigeria in January 2023 and have since expanded to Kenya, South Africa, and Rwanda.
               </p>
               <p>
                 Our platform isn't just about loans — it's about giving you
