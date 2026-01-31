@@ -52,6 +52,21 @@ export const Hero = () => {
       </div>
 
       <div className="container-tight mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 pb-12 sm:pb-16">
+        {/* Badge - Above image on mobile, inside text on desktop */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="lg:hidden flex justify-center mb-4 sm:mb-6"
+        >
+          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-teal-light border border-primary/20">
+            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-primary animate-pulse" />
+            <span className="text-xs sm:text-sm font-medium text-primary">
+              Trusted by 3k+ African families
+            </span>
+          </div>
+        </motion.div>
+
         <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
           {/* Right Content - Hero Image with Small Mockup Carousel (First on mobile) */}
           <motion.div
@@ -145,12 +160,12 @@ export const Hero = () => {
             transition={{ duration: 0.6 }}
             className="order-2 lg:order-1 text-center lg:text-left mt-6 lg:mt-0 relative z-10"
           >
-            {/* Badge */}
+            {/* Badge - Hidden on mobile, shown on desktop */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-teal-light border border-primary/20 mb-4 sm:mb-6"
+              className="hidden lg:inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-teal-light border border-primary/20 mb-4 sm:mb-6"
             >
               <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-primary animate-pulse" />
               <span className="text-xs sm:text-sm font-medium text-primary">
