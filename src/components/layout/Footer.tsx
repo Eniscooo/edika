@@ -35,7 +35,7 @@ export const Footer = () => {
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <Link to="/" className="inline-block mb-6">
-              <img src={edikeLogo} alt="Edike Africa" className="h-10 brightness-0 invert" />
+              <img src={edikeLogo} alt="Edike Africa" className="h-10" />
             </Link>
             <p className="text-background/70 mb-6 max-w-xs">
               Empowering African families with flexible school fee financing. 
