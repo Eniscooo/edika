@@ -14,6 +14,7 @@ const footerLinks = {
   support: [
     { label: "FAQs", href: "/faqs" },
     { label: "Blog", href: "/blog" },
+    { label: "Gallery", href: "/gallery" },
   ],
   legal: [
     { label: "Privacy Policy", href: "#" },

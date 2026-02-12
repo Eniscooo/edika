@@ -10,6 +10,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { getAppStoreUrl } from "@/utils/appStore";
 
 const steps = [
   {
@@ -119,9 +120,15 @@ export const HowItWorks = () => {
           transition={{ duration: 0.5, delay: 0.5 }}
           className="text-center mt-12"
         >
-          <Button variant="accent" size="lg" className="group">
-            Start Your Application
-            <ArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
+          <Button variant="accent" size="lg" className="group" asChild>
+            <a
+              href={getAppStoreUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Start Your Application
+              <ArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
+            </a>
           </Button>
         </motion.div>
       </div>

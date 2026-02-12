@@ -1,0 +1,214 @@
+import { useState } from "react";
+import { Navbar } from "@/components/layout/Navbar";
+import { PageHero } from "@/components/sections/PageHero";
+import { Footer } from "@/components/layout/Footer";
+import { SEO } from "@/components/SEO";
+import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
+import heroFamily from "@/assets/hero-family.jpg";
+
+/**
+ * Event galleries - add your images here.
+ * For images in public/gallery/[event-folder]/, use: src: "/gallery/[event-folder]/filename.jpg"
+ * Or import from assets: import myImage from "@/assets/gallery/filename.jpg"
+ */
+const eventGalleries = [
+  {
+    id: "childrens-day-2024",
+    title: "Children's Day 2024",
+    images: [
+      // Add images: { src: "/gallery/childrens-day-2024/photo1.jpg", alt: "Description", title: "Photo 1" }
+    ],
+  },
+  {
+    id: "childrens-day-2025",
+    title: "Children's Day 2025",
+    images: [
+      // Add images: { src: "/gallery/childrens-day-2025/photo1.jpg", alt: "Description", title: "Photo 1" }
+    ],
+  },
+  {
+    id: "gown-to-town-2025",
+    title: "Gown to Town 2025",
+    images: [
+      // Add images: { src: "/gallery/gown-to-town-2025/photo1.jpg", alt: "Description", title: "Photo 1" }
+    ],
+  },
+];
+
+type GalleryImage = { src: string; alt: string; title?: string };
+
+const GalleryPage = () => {
+  const [lightboxImage, setLightboxImage] = useState<GalleryImage | null>(null);
+  const [activeEvent, setActiveEvent] = useState<string | "all">("all");
+
+  return (
+    <>
+      <SEO
+        title="Gallery - Edike Events & Moments"
+        description="Explore our gallery of events — Children's Day, Gown to Town, and more — capturing the impact we're making in education across Africa."
+        canonical="https://edike.africa/gallery"
+      />
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <main>
+          <PageHero
+            title="Our Gallery"
+            description="Moments from our events and community gatherings — Children's Day, Gown to Town, and more."
+            image={heroFamily}
+            imageAlt="Edike Gallery - Events"
+          />
+
+          <section className="section-padding">
+            <div className="container-tight mx-auto px-4 sm:px-6 lg:px-8">
+              {/* Event folder tabs */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="flex flex-wrap justify-center gap-2 mb-12"
+              >
+                <button
+                  onClick={() => setActiveEvent("all")}
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                    activeEvent === "all"
+                      ? "bg-primary text-primary-foreground shadow-md"
+                      : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
+                  }`}
+                >
+                  All Events
+                </button>
+                {eventGalleries.map((event) => (
+                  <button
+                    key={event.id}
+                    onClick={() => setActiveEvent(event.id)}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                      activeEvent === event.id
+                        ? "bg-primary text-primary-foreground shadow-md"
+                        : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
+                    }`}
+                  >
+                    {event.title}
+                  </button>
+                ))}
+              </motion.div>
+
+              {/* Event sections (folder-style) */}
+              <div className="space-y-16">
+                {eventGalleries
+                  .filter(
+                    (event) =>
+                      activeEvent === "all" || activeEvent === event.id
+                  )
+                  .map((event, sectionIndex) => (
+                    <motion.section
+                      key={event.id}
+                      initial={{ opacity: 0, y: 24 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, delay: sectionIndex * 0.1 }}
+                    >
+                      <h2 className="text-2xl sm:text-3xl font-display font-bold text-foreground mb-8 pb-3 border-b border-border">
+                        {event.title}
+                      </h2>
+
+                      {event.images.length > 0 ? (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                          <AnimatePresence mode="popLayout">
+                            {event.images.map((item, index) => (
+                              <motion.article
+                                key={`${event.id}-${index}`}
+                                layout
+                                initial={{ opacity: 0, scale: 0.95 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.95 }}
+                                transition={{
+                                  duration: 0.4,
+                                  delay: index * 0.05,
+                                }}
+                                className="group relative rounded-2xl overflow-hidden bg-card border border-border hover:border-primary/30 hover:shadow-large transition-all duration-300 cursor-pointer"
+                                onClick={() => setLightboxImage(item)}
+                              >
+                                <div className="aspect-[4/3] overflow-hidden">
+                                  <img
+                                    src={item.src}
+                                    alt={item.alt}
+                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                  />
+                                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                                    <p className="text-background font-semibold">
+                                      {item.title || item.alt}
+                                    </p>
+                                  </div>
+                                </div>
+                                <div className="p-3 sm:p-4">
+                                  <p className="text-sm text-muted-foreground">
+                                    {item.title || item.alt}
+                                  </p>
+                                </div>
+                              </motion.article>
+                            ))}
+                          </AnimatePresence>
+                        </div>
+                      ) : (
+                        <p className="text-muted-foreground py-12 text-center bg-muted/30 rounded-2xl">
+                          Photos coming soon — add images to{" "}
+                          <code className="text-sm bg-muted px-1.5 py-0.5 rounded">
+                            src/pages/GalleryPage.tsx
+                          </code>{" "}
+                          in the{" "}
+                          <span className="font-medium text-foreground">
+                            {event.title}
+                          </span>{" "}
+                          section
+                        </p>
+                      )}
+                    </motion.section>
+                  ))}
+              </div>
+            </div>
+          </section>
+        </main>
+        <Footer />
+      </div>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {lightboxImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] bg-foreground/95 flex items-center justify-center p-4"
+            onClick={() => setLightboxImage(null)}
+          >
+            <button
+              onClick={() => setLightboxImage(null)}
+              className="absolute top-4 right-4 w-10 h-10 rounded-full bg-background/20 flex items-center justify-center text-background hover:bg-background/30 transition-colors z-10"
+              aria-label="Close"
+            >
+              <X size={24} />
+            </button>
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="max-w-4xl w-full"
+            >
+              <img
+                src={lightboxImage.src}
+                alt={lightboxImage.alt}
+                className="w-full h-auto rounded-xl shadow-2xl"
+              />
+              <p className="text-background font-semibold mt-4 text-center">
+                {lightboxImage.title || lightboxImage.alt}
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
+
+export default GalleryPage;

@@ -7,9 +7,11 @@ import edikeLogo from "@/assets/edike-logo.png";
 import { getAppStoreUrl } from "@/utils/appStore";
 
 const navLinks = [
+  { label: "Home", href: "/" },
   { label: "How It Works", href: "/how-it-works" },
   { label: "Why Choose Edike", href: "/features" },
   { label: "About", href: "/about" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Get in Touch", href: "/contact" },
 ];
 
