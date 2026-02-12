@@ -7,32 +7,21 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import heroFamily from "@/assets/hero-family.jpg";
 
-/**
- * Event galleries - add your images here.
- * For images in public/gallery/[event-folder]/, use: src: "/gallery/[event-folder]/filename.jpg"
- * Or import from assets: import myImage from "@/assets/gallery/filename.jpg"
- */
 const eventGalleries = [
   {
     id: "childrens-day-2024",
     title: "Children's Day 2024",
-    images: [
-      // Add images: { src: "/gallery/childrens-day-2024/photo1.jpg", alt: "Description", title: "Photo 1" }
-    ],
+    images: [],
   },
   {
     id: "childrens-day-2025",
     title: "Children's Day 2025",
-    images: [
-      // Add images: { src: "/gallery/childrens-day-2025/photo1.jpg", alt: "Description", title: "Photo 1" }
-    ],
+    images: [],
   },
   {
     id: "gown-to-town-2025",
     title: "Gown to Town 2025",
-    images: [
-      // Add images: { src: "/gallery/gown-to-town-2025/photo1.jpg", alt: "Description", title: "Photo 1" }
-    ],
+    images: [],
   },
 ];
 
@@ -151,15 +140,7 @@ const GalleryPage = () => {
                         </div>
                       ) : (
                         <p className="text-muted-foreground py-12 text-center bg-muted/30 rounded-2xl">
-                          Photos coming soon — add images to{" "}
-                          <code className="text-sm bg-muted px-1.5 py-0.5 rounded">
-                            src/pages/GalleryPage.tsx
-                          </code>{" "}
-                          in the{" "}
-                          <span className="font-medium text-foreground">
-                            {event.title}
-                          </span>{" "}
-                          section
+                          Photos coming soon
                         </p>
                       )}
                     </motion.section>

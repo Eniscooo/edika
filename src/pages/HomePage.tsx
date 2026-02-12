@@ -13,7 +13,7 @@ const quickFeatures = [
   {
     icon: Shield,
     title: "Secure & Trusted",
-    description: "Enterprise-grade security for your peace of mind",
+    description: "Enterprise-grade security for your safety",
   },
   {
     icon: Clock,
@@ -109,7 +109,7 @@ const HomePage = () => {
         <TrustedPartners />
 
         {/* Blog Section */}
-        <section className="section-padding bg-background">
+        <section className="pt-8 pb-16 sm:pt-12 sm:pb-20 bg-background">
           <div className="container-tight mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}

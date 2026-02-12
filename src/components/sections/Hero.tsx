@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Shield, Clock, CheckCircle } from "lucide-react";
+import { ArrowRight, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Stats } from "@/components/sections/Stats";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
@@ -7,12 +7,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import heroFamily from "@/assets/hero-family.jpg";
 import { getAppStoreUrl } from "@/utils/appStore";
-
-const trustBadges = [
-  { icon: Shield, label: "Enterprise-grade security" },
-  { icon: Clock, label: "Lightning-fast payments" },
-  { icon: CheckCircle, label: "500+ schools" },
-];
 
 const mockups = [
   "/MOCK-UPS/Edike MockUp.svg",
@@ -237,20 +231,6 @@ export const Hero = () => {
               </Button>
             </motion.div>
 
-            {/* Trust Badges */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="flex flex-wrap gap-4 sm:gap-6 justify-center lg:justify-start"
-            >
-              {trustBadges.map((badge, index) => (
-                <div key={index} className="flex items-center gap-1.5 sm:gap-2 text-muted-foreground">
-                  <badge.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
-                  <span className="text-xs sm:text-sm font-medium">{badge.label}</span>
-                </div>
-              ))}
-            </motion.div>
           </motion.div>
         </div>
 
