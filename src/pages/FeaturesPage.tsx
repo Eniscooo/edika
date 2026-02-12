@@ -24,7 +24,12 @@ const FeaturesPage = () => {
       <main>
         {/* Page Hero */}
         <PageHero
-          title="Why Choose Edike"
+          title={
+            <>
+              <span className="text-2xl sm:text-3xl lg:text-4xl block mb-2">Why Choose</span>
+              <span className="text-primary">Edike</span>
+            </>
+          }
           description="Discover why thousands of parents trust Edike for their children's education financing."
           image={featuresHeroImage}
           imageAlt="Why Choose Edike"

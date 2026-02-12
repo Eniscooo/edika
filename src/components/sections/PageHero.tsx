@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 
 interface PageHeroProps {
-  title: string;
+  title: React.ReactNode;
   description: string;
   image: string;
   imageAlt?: string;
