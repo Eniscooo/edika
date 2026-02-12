@@ -15,7 +15,6 @@ const requirements = [
   "Have a valid government-issued ID",
   "Have a child enrolled in a registered school",
   "Provide proof of income or employment",
-  "Have a valid bank account",
 ];
 
 const HowItWorksPage = () => {

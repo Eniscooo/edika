@@ -26,7 +26,7 @@ const footerLinks = {
 const socialLinks = [
   { icon: Facebook, href: "https://www.facebook.com/edike.africa", label: "Facebook" },
   { icon: Instagram, href: "https://www.instagram.com/edike.africa?igsh=aGk3MmRldDE5aTk2", label: "Instagram" },
-  { icon: Linkedin, href: "https://www.linkedin.com/company/edike-africa", label: "LinkedIn" },
+  { icon: Linkedin, href: "https://www.linkedin.com/showcase/edike-africa/", label: "LinkedIn" },
 ];
 
 export const Footer = () => {

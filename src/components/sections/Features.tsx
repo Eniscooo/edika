@@ -72,7 +72,7 @@ export const Features = () => {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Transformative Benefits, <span className="text-primary">Crafted for Excellence</span>
+            <span className="text-primary">Birthed for Excellence</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Every feature is meticulously designed to elevate your experience, transforming the complexity of education financing into seamless simplicity. 
