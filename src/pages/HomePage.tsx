@@ -13,7 +13,7 @@ const quickFeatures = [
   {
     icon: Shield,
     title: "Secure & Trusted",
-    description: "Enterprise-grade security for your safety",
+    description: "Enterprise-grade security for your data safety",
   },
   {
     icon: Clock,
@@ -59,9 +59,9 @@ const HomePage = () => {
                 Why Parents Choose Edike
               </h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Empowering thousands of families across Africa to unlock their children's educational potential. 
+                Empowering thousands of families across Africa to unlock their children's educational dreams. 
                 Together with <a href="https://edikefoundation.com/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold">Edike Foundation</a>, 
-                we're transforming lives through accessible education financing.
+                we're transforming lives through accessible and sustainable solutions.
               </p>
             </motion.div>
 
@@ -109,7 +109,7 @@ const HomePage = () => {
         <TrustedPartners />
 
         {/* Blog Section */}
-        <section className="pt-8 pb-16 sm:pt-12 sm:pb-20 bg-background">
+        <section className="section-padding bg-background">
           <div className="container-tight mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}

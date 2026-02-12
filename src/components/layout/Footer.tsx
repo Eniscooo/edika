@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Mail, Phone, MapPin } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import edikeLogo from "@/assets/edike-logo.png";
 
@@ -26,6 +26,7 @@ const footerLinks = {
 const socialLinks = [
   { icon: Facebook, href: "https://www.facebook.com/edike.africa", label: "Facebook" },
   { icon: Instagram, href: "https://www.instagram.com/edike.africa?igsh=aGk3MmRldDE5aTk2", label: "Instagram" },
+  { icon: Linkedin, href: "https://www.linkedin.com/company/edike-africa", label: "LinkedIn" },
 ];
 
 export const Footer = () => {
@@ -39,8 +40,8 @@ export const Footer = () => {
               <img src={edikeLogo} alt="Edike Africa" className="h-10" />
             </Link>
             <p className="text-background/70 mb-6 max-w-xs">
-              Empowering African families with flexible school fee financing. 
-              Education shouldn't wait.
+              Empowering African families with acessible flexible and sustainable school fees financing solution. 
+              
             </p>
           </div>
 
