@@ -1,5 +1,5 @@
 import { Navbar } from "@/components/layout/Navbar";
-import { Features } from "@/components/sections/Features";
+import { WhyChooseEdike } from "@/components/sections/WhyChooseEdike";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { PageHero } from "@/components/sections/PageHero";
 import { Footer } from "@/components/layout/Footer";
@@ -11,13 +11,13 @@ import { ArrowRight } from "lucide-react";
 import featuresHeroImage from "@/assets/iwaria-inc-KqERg6JywDk-unsplash.jpg";
 import { getAppStoreUrl } from "@/utils/appStore";
 
-const FeaturesPage = () => {
+const WhyChooseEdikePage = () => {
   return (
     <>
       <SEO
         title="Why Choose Edike"
         description="Discover why thousands of parents trust Edike for their children's education financing. Flexible plans, lightning-fast payments, and peace of mind."
-        canonical="https://edike.africa/features"
+        canonical="https://edike.africa/why-choose-edike"
       />
       <div className="min-h-screen bg-background">
         <Navbar />
@@ -26,8 +26,8 @@ const FeaturesPage = () => {
         <PageHero
           title={
             <>
-              <span className="text-2xl sm:text-3xl lg:text-4xl block mb-2">Why Choose</span>
-              <span className="text-primary">Edike</span>
+              <span className="text-2xl sm:text-3xl lg:text-4xl block mb-1">Why Choose</span>
+              <span className="text-primary text-4xl sm:text-6xl lg:text-7xl font-bold block tracking-tight">Edike</span>
             </>
           }
           description="Discover why thousands of parents trust Edike for their children's education financing."
@@ -35,8 +35,8 @@ const FeaturesPage = () => {
           imageAlt="Why Choose Edike"
         />
 
-        {/* Features Section */}
-        <Features />
+        {/* Why Choose Edike Section */}
+        <WhyChooseEdike />
 
         {/* Testimonials Section */}
         <Testimonials />
@@ -83,4 +83,4 @@ const FeaturesPage = () => {
   );
 };
 
-export default FeaturesPage;
+export default WhyChooseEdikePage;

@@ -5,7 +5,7 @@ import edikeLogo from "@/assets/edike-logo.png";
 const footerLinks = {
   product: [
     { label: "How It Works", href: "/how-it-works" },
-    { label: "Why Choose Edike", href: "/features" },
+    { label: "Why Choose Edike", href: "/why-choose-edike" },
   ],
   company: [
     { label: "About Us", href: "/about" },
@@ -101,7 +101,7 @@ export const Footer = () => {
             <h4 className="font-display font-semibold text-background mb-4">Contact</h4>
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-background/70">
-                <Mail size={16} />
+                <Mail size={16} className="flex-shrink-0 min-w-4 min-h-4 text-current" strokeWidth={2} />
                 <a href="mailto:support@edike.africa" className="hover:text-primary transition-colors">
                   support@edike.africa
                 </a>

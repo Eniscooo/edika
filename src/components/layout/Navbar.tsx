@@ -9,7 +9,7 @@ import { getAppStoreUrl } from "@/utils/appStore";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "How It Works", href: "/how-it-works" },
-  { label: "Why Choose Edike", href: "/features" },
+  { label: "Why Choose Edike", href: "/why-choose-edike" },
   { label: "About", href: "/about" },
   { label: "Gallery", href: "/gallery" },
   { label: "Get in Touch", href: "/contact" },
@@ -35,7 +35,7 @@ export const Navbar = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
-      className={`fixed top-2 left-0 right-0 z-[999] transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-[999] transition-all duration-300 ${
         isScrolled || isMobileMenuOpen
           ? "bg-card/95 backdrop-blur-lg shadow-medium py-3"
           : "bg-transparent py-5"

@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { lazy, Suspense } from "react";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -14,7 +14,7 @@ import NotFound from "./pages/NotFound";
 
 // Lazy load route components for better performance
 const HowItWorksPage = lazy(() => import("./pages/HowItWorksPage"));
-const FeaturesPage = lazy(() => import("./pages/FeaturesPage"));
+const WhyChooseEdikePage = lazy(() => import("./pages/WhyChooseEdikePage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const FAQPage = lazy(() => import("./pages/FAQPage"));
@@ -56,7 +56,8 @@ const App = () => (
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/how-it-works" element={<HowItWorksPage />} />
-                <Route path="/features" element={<FeaturesPage />} />
+                <Route path="/why-choose-edike" element={<WhyChooseEdikePage />} />
+                <Route path="/features" element={<Navigate to="/why-choose-edike" replace />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/faqs" element={<FAQPage />} />

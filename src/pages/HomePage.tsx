@@ -95,7 +95,7 @@ const HomePage = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="text-center mt-12"
             >
-              <Link to="/features">
+              <Link to="/why-choose-edike">
                 <Button variant="outline" size="lg" className="group">
                   Explore All Solutions
                   <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
