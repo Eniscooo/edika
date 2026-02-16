@@ -11,12 +11,27 @@ const eventGalleries = [
   {
     id: "childrens-day-2024",
     title: "Children's Day 2024",
-    images: [],
+    images: [
+      { src: "/gallery/childrens-day-2024/IMG_20240603_084346_033.jpg", alt: "Children's Day 2024", title: "Children's Day 2024" },
+      { src: "/gallery/childrens-day-2024/IMG_20240603_084346_093.jpg", alt: "Children's Day 2024", title: "Children's Day 2024" },
+      { src: "/gallery/childrens-day-2024/IMG_20240603_084350_384.jpg", alt: "Children's Day 2024", title: "Children's Day 2024" },
+      { src: "/gallery/childrens-day-2024/IMG_20240603_084351_035.jpg", alt: "Children's Day 2024", title: "Children's Day 2024" },
+      { src: "/gallery/childrens-day-2024/IMG_20240603_084355_591.jpg", alt: "Children's Day 2024", title: "Children's Day 2024" },
+      { src: "/gallery/childrens-day-2024/IMG_20240606_154647_564.jpg", alt: "Children's Day 2024", title: "Children's Day 2024" },
+      { src: "/gallery/childrens-day-2024/IMG_20240606_154653_370.jpg", alt: "Children's Day 2024", title: "Children's Day 2024" },
+      { src: "/gallery/childrens-day-2024/IMG_20240606_154653_566.jpg", alt: "Children's Day 2024", title: "Children's Day 2024" },
+      { src: "/gallery/childrens-day-2024/IMG_20240606_154654_153.jpg", alt: "Children's Day 2024", title: "Children's Day 2024" },
+    ],
   },
   {
     id: "childrens-day-2025",
     title: "Children's Day 2025",
-    images: [],
+    images: [
+      { src: "/gallery/childrens-day-2025/IMG_4195.JPG", alt: "Children's Day 2025", title: "Children's Day 2025" },
+      { src: "/gallery/childrens-day-2025/IMG_4198.jpg", alt: "Children's Day 2025", title: "Children's Day 2025" },
+      { src: "/gallery/childrens-day-2025/IMG_4217.JPG", alt: "Children's Day 2025", title: "Children's Day 2025" },
+      { src: "/gallery/childrens-day-2025/IMG_5475.JPG", alt: "Children's Day 2025", title: "Children's Day 2025" },
+    ],
   },
   {
     id: "gown-to-town-2025",

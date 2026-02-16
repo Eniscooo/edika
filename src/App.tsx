@@ -19,6 +19,7 @@ const AboutPage = lazy(() => import("./pages/AboutPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const FAQPage = lazy(() => import("./pages/FAQPage"));
 const BlogPage = lazy(() => import("./pages/BlogPage"));
+const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
 const GalleryPage = lazy(() => import("./pages/GalleryPage"));
 
 // Configure QueryClient with proper defaults
@@ -62,6 +63,7 @@ const App = () => (
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/faqs" element={<FAQPage />} />
                 <Route path="/blog" element={<BlogPage />} />
+                <Route path="/blog/:id" element={<BlogPostPage />} />
                 <Route path="/gallery" element={<GalleryPage />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />

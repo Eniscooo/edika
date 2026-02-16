@@ -1,59 +1,59 @@
 import { motion } from "framer-motion";
 import {
-  Wallet,
-  GraduationCap,
-  Building2,
+  Eye,
   Lock,
   Clock,
-  HeartHandshake,
+  Shield,
+  Heart,
+  CreditCard,
 } from "lucide-react";
 
 const features = [
   {
-    icon: Wallet,
-    title: "Flexible repayment that fits your income",
+    icon: Eye,
+    title: "Transparency",
     description:
-      "Choose a repayment plan that works with your paycheck. We adapt to your financial situation.",
-    color: "bg-teal-light",
-    iconColor: "text-primary",
-  },
-  {
-    icon: GraduationCap,
-    title: "Your child stays in school, no interruptions",
-    description:
-      "Once approved, we pay the school directly so your child's education continues uninterrupted.",
-    color: "bg-warm-orange-light",
-    iconColor: "text-accent",
-  },
-  {
-    icon: Building2,
-    title: "Payments go directly to the school",
-    description:
-      "We pay your school on your behalf. You'll never have to worry about funds being misused.",
+      "We provide clear pricing, no hidden charges and full visibility on all repayments.",
     color: "bg-teal-light",
     iconColor: "text-primary",
   },
   {
     icon: Lock,
-    title: "Secure, transparent, and parent-friendly",
+    title: "Secure",
     description:
-      "Advanced encryption protocols protect your data. Clear terms with no hidden fees or surprises.",
+      "We hold strict security and privacy protocols to safeguard your data and payments.",
     color: "bg-warm-orange-light",
     iconColor: "text-accent",
   },
   {
     icon: Clock,
-    title: "Quick approval in under 24 hours",
+    title: "Quick approvals",
     description:
-      "No long waiting periods. Get approved quickly so you can focus on what matters most.",
+      "Apply in minutes and get decisions quickly, so school plans stay on track.",
     color: "bg-teal-light",
     iconColor: "text-primary",
   },
   {
-    icon: HeartHandshake,
-    title: "Built with African families in mind",
+    icon: Shield,
+    title: "Reliable",
     description:
-      "We understand the challenges you face. Edike is designed specifically for African parents.",
+      "Consistently reliable service, ensuring timely school fee financing for every family.",
+    color: "bg-warm-orange-light",
+    iconColor: "text-accent",
+  },
+  {
+    icon: Heart,
+    title: "Empowerment",
+    description:
+      "A fraction of each transaction contributes directly to the Edike Foundation, empowering children through education.",
+    color: "bg-teal-light",
+    iconColor: "text-primary",
+  },
+  {
+    icon: CreditCard,
+    title: "Payments",
+    description:
+      "Payments are made to your child's school directly, so you never have to worry about misuse of funds.",
     color: "bg-warm-orange-light",
     iconColor: "text-accent",
   },
@@ -84,7 +84,7 @@ export const WhyChooseEdike = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature, index) => (
             <motion.div
-              key={index}
+              key={feature.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

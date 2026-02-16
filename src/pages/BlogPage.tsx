@@ -6,63 +6,9 @@ import { motion } from "framer-motion";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import blogHeroImage from "@/assets/vitaly-gariev-Hrnx1dLzero-unsplash.jpg";
+import { blogPosts } from "@/data/blogPosts";
 
-const blogPosts = [
-  {
-    id: 1,
-    title: "5 Tips for Managing School Fees in Nigeria",
-    excerpt: "Learn practical strategies to manage school fees effectively and ensure your child's education continues uninterrupted.",
-    date: "January 15, 2024",
-    readTime: "5 min read",
-    category: "Financial Planning",
-    image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop"
-  },
-  {
-    id: 2,
-    title: "Understanding Education Financing: A Parent's Guide",
-    excerpt: "Everything you need to know about education financing options available to Nigerian parents and how to choose the right one.",
-    date: "January 10, 2024",
-    readTime: "7 min read",
-    category: "Education",
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop"
-  },
-  {
-    id: 3,
-    title: "How Edike is Transforming Education Access in Africa",
-    excerpt: "Discover how Edike is making quality education accessible to thousands of African families through innovative financing solutions.",
-    date: "January 5, 2024",
-    readTime: "6 min read",
-    category: "Company News",
-    image: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=600&fit=crop"
-  },
-  {
-    id: 4,
-    title: "Budgeting for Your Child's Education: A Complete Guide",
-    excerpt: "Practical budgeting tips and strategies to help you plan and save for your child's educational expenses throughout their academic journey.",
-    date: "December 28, 2023",
-    readTime: "8 min read",
-    category: "Financial Planning",
-    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&h=600&fit=crop"
-  },
-  {
-    id: 5,
-    title: "The Importance of Continuous Education for Children",
-    excerpt: "Why uninterrupted education matters for your child's development and how Edike helps ensure continuity even during financial challenges.",
-    date: "December 20, 2023",
-    readTime: "5 min read",
-    category: "Education",
-    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=600&fit=crop"
-  },
-  {
-    id: 6,
-    title: "Success Stories: How Edike Helped These Families",
-    excerpt: "Read inspiring stories from parents who used Edike to keep their children in school and achieve their educational goals.",
-    date: "December 15, 2023",
-    readTime: "6 min read",
-    category: "Success Stories",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop"
-  }
-];
+const visiblePosts = blogPosts.filter((post) => post.id <= 3);
 
 const BlogPage = () => {
   return (
@@ -87,7 +33,7 @@ const BlogPage = () => {
           <section className="section-padding">
             <div className="container-tight mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {blogPosts.map((post, index) => (
+                {visiblePosts.map((post, index) => (
                   <motion.article
                     key={post.id}
                     initial={{ opacity: 0, y: 20 }}
