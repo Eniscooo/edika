@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { WhyChooseEdike } from "@/components/sections/WhyChooseEdike";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { PageHero } from "@/components/sections/PageHero";
 import { Footer } from "@/components/layout/Footer";
 import { SEO } from "@/components/SEO";
@@ -37,9 +36,6 @@ const WhyChooseEdikePage = () => {
 
         {/* Why Choose Edike Section */}
         <WhyChooseEdike />
-
-        {/* Testimonials Section */}
-        <Testimonials />
 
         {/* CTA Section */}
         <section className="section-padding bg-gradient-to-br from-primary to-teal-700">
