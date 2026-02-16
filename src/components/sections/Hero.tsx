@@ -5,7 +5,6 @@ import { Stats } from "@/components/sections/Stats";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import heroFamily from "@/assets/hero-family.jpg";
 import { getAppStoreUrl } from "@/utils/appStore";
 
 const mockups = [
@@ -73,7 +72,7 @@ export const Hero = () => {
               {/* Main Hero Image */}
               <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl">
                 <img
-                  src={heroFamily}
+                  src="/santi-vedri-O5EMzfdxedg-unsplash.jpg"
                   alt="Happy African mother and daughter celebrating education"
                   className="w-full h-auto object-cover scale-105"
                 />

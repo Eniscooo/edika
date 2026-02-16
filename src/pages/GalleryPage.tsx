@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SEO } from "@/components/SEO";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
-import heroFamily from "@/assets/hero-family.jpg";
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
 
 const eventGalleries = [
   {
@@ -59,7 +59,7 @@ const GalleryPage = () => {
           <PageHero
             title="Our Gallery"
             description="Moments from our events and community gatherings — Children's Day, Gown to Town, and more."
-            image={heroFamily}
+            image="/cdc-UqTrGSohyCs-unsplash.jpg"
             imageAlt="Edike Gallery - Events"
           />
 
@@ -116,42 +116,39 @@ const GalleryPage = () => {
                       </h2>
 
                       {event.images.length > 0 ? (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                          <AnimatePresence mode="popLayout">
-                            {event.images.map((item, index) => (
-                              <motion.article
-                                key={`${event.id}-${index}`}
-                                layout
-                                initial={{ opacity: 0, scale: 0.95 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.95 }}
-                                transition={{
-                                  duration: 0.4,
-                                  delay: index * 0.05,
-                                }}
-                                className="group relative rounded-2xl overflow-hidden bg-card border border-border hover:border-primary/30 hover:shadow-large transition-all duration-300 cursor-pointer"
-                                onClick={() => setLightboxImage(item)}
-                              >
-                                <div className="aspect-[4/3] overflow-hidden">
-                                  <img
-                                    src={item.src}
-                                    alt={item.alt}
-                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                  />
-                                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                                    <p className="text-background font-semibold">
-                                      {item.title || item.alt}
-                                    </p>
-                                  </div>
-                                </div>
-                                <div className="p-3 sm:p-4">
-                                  <p className="text-sm text-muted-foreground">
-                                    {item.title || item.alt}
-                                  </p>
-                                </div>
-                              </motion.article>
-                            ))}
-                          </AnimatePresence>
+                        <div className="relative">
+                          <Carousel
+                            opts={{ align: "start", loop: true }}
+                            className="w-full"
+                          >
+                            <CarouselContent className="-ml-2 md:-ml-4">
+                              {event.images.map((item, index) => (
+                                <CarouselItem
+                                  key={`${event.id}-${index}`}
+                                  className="pl-2 md:pl-4 basis-full sm:basis-1/2 lg:basis-1/3"
+                                >
+                                  <motion.article
+                                    initial={{ opacity: 0, scale: 0.98 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    transition={{ duration: 0.3, delay: index * 0.03 }}
+                                    className="group relative rounded-2xl overflow-hidden bg-card border border-border hover:border-primary/30 hover:shadow-large transition-all duration-300 cursor-pointer h-full"
+                                    onClick={() => setLightboxImage(item)}
+                                  >
+                                    <div className="aspect-[4/3] overflow-hidden">
+                                      <img
+                                        src={item.src}
+                                        alt={item.alt}
+                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                      />
+                                      <div className="absolute inset-0 bg-gradient-to-t from-foreground/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                    </div>
+                                  </motion.article>
+                                </CarouselItem>
+                              ))}
+                            </CarouselContent>
+                            <CarouselPrevious className="-left-2 md:-left-12" />
+                            <CarouselNext className="-right-2 md:-right-12" />
+                          </Carousel>
                         </div>
                       ) : (
                         <p className="text-muted-foreground py-12 text-center bg-muted/30 rounded-2xl">
@@ -196,9 +193,6 @@ const GalleryPage = () => {
                 alt={lightboxImage.alt}
                 className="w-full h-auto rounded-xl shadow-2xl"
               />
-              <p className="text-background font-semibold mt-4 text-center">
-                {lightboxImage.title || lightboxImage.alt}
-              </p>
             </motion.div>
           </motion.div>
         )}

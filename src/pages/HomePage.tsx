@@ -173,11 +173,6 @@ const HomePage = () => {
                           alt={post.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
-                        <div className="absolute top-4 left-4">
-                          <span className="px-3 py-1 bg-primary text-primary-foreground text-xs font-semibold rounded-full">
-                            {post.category}
-                          </span>
-                        </div>
                       </div>
 
                       {/* Content */}
