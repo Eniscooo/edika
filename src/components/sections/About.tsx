@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Target, Heart, Eye, Shield, EyeOff, Zap } from "lucide-react";
+import { Target, Heart, Eye, Cpu, Shield, EyeOff, Zap } from "lucide-react";
 
 const values = [
   {
@@ -15,10 +15,10 @@ const values = [
       "We act with honesty and fairness, building trust with families, schools, and communities across Africa.",
   },
   {
-    icon: Eye,
-    title: "Transparency",
+    icon: Cpu,
+    title: "Technology",
     description:
-      "We prioritize clear and consistent communication to ensure parents and partners understand our processes, decisions, and commitments throughout our engagement.",
+      "We leverage innovative digital solutions to streamline education financing and improve access for families and schools.",
   },
   {
     icon: Target,
@@ -38,30 +38,41 @@ export const About = () => {
   return (
     <section id="about" className="section-padding bg-background">
       <div className="container-tight mx-auto">
-        {/* Main intro */}
+        {/* Main intro - About Edike */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="max-w-3xl mb-16"
+          transition={{ duration: 0.6 }}
+          className="mb-20"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-teal-light text-primary text-sm font-semibold mb-6">
-            About Edike
-          </span>
-          <div className="space-y-6 text-muted-foreground leading-relaxed text-lg">
-            <p>
-              Edike is a lending organization dedicated to removing financial barriers to quality education in Africa. Through affordable loans and innovative digital tools, we enable families to provide continuous schooling for their children.
-            </p>
-            <p>
-              Edike was birthed in Nigeria in January 2023 under its initial business structure, and subsequently expanded its footprint to Kenya, South Africa, and Rwanda. The company was later registered as a corporate entity in September 2025.
-            </p>
-            <p>
-              Our platform goes beyond traditional lending. We create practical, flexible solutions that ease the financial pressure on parents while supporting schools with technology that improves efficiency and access. Through responsible financing and long-term partnerships, we contribute to sustainable development and improved educational outcomes across the communities we serve.
-            </p>
-            <p className="font-semibold text-foreground">
-              At Edike, we are building a future where access to quality education is consistent, reliable, and within reach for every African family.
-            </p>
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary/5 via-background to-accent/5 border border-border p-8 md:p-12 lg:p-16">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-accent/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+            <div className="relative">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-8">
+                About Edike
+              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-8 leading-tight max-w-2xl">
+                Removing financial barriers to quality education across Africa
+              </h2>
+              <div className="space-y-6 text-muted-foreground leading-relaxed text-base sm:text-lg max-w-3xl">
+                <p>
+                  Edike is a lending organization dedicated to enabling families to provide continuous schooling for their children. Through affordable loans and innovative digital tools, we make quality education accessible.
+                </p>
+                <p>
+                  Birthed in Nigeria in January 2023, we expanded to Kenya, South Africa, and Rwanda. The company was later registered as a corporate entity in September 2025.
+                </p>
+                <p>
+                  Our platform goes beyond traditional lending. We create practical, flexible solutions that ease financial pressure on parents while supporting schools with technology that improves efficiency and access. Through responsible financing and long-term partnerships, we contribute to sustainable development and improved educational outcomes across the communities we serve.
+                </p>
+                <div className="pt-4 border-t border-border">
+                  <p className="text-foreground font-semibold text-lg">
+                    At Edike, we are building a future where access to quality education is consistent, reliable, and within reach for every African family.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </motion.div>
 
@@ -116,8 +127,9 @@ export const About = () => {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {values.map((value, index) => (
+        {/* Row 1: 3 cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+          {values.slice(0, 3).map((value, index) => (
             <motion.div
               key={value.title}
               initial={{ opacity: 0, y: 20 }}
@@ -125,6 +137,34 @@ export const About = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="glass-card p-6"
+            >
+              <div className="flex items-start gap-4">
+                <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-teal-light flex items-center justify-center">
+                  <value.icon className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-foreground mb-2">
+                    {value.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {value.description}
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Row 2: 2 cards centered */}
+        <div className="flex flex-col sm:flex-row justify-center gap-6 max-w-2xl mx-auto">
+          {values.slice(3, 5).map((value, index) => (
+            <motion.div
+              key={value.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: (3 + index) * 0.1 }}
+              className="glass-card p-6 flex-1 sm:max-w-sm"
             >
               <div className="flex items-start gap-4">
                 <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-teal-light flex items-center justify-center">
