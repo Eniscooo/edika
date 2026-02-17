@@ -1,14 +1,30 @@
 import { motion } from "framer-motion";
 import {
+  Clock,
+  CreditCard,
   Eye,
   Lock,
-  Clock,
-  Shield,
+  EyeOff,
   Heart,
-  CreditCard,
 } from "lucide-react";
 
 const features = [
+  {
+    icon: Clock,
+    title: "Quick approvals",
+    description:
+      "Apply in minutes and get decisions quickly, so school plans stay on track.",
+    color: "bg-teal-light",
+    iconColor: "text-primary",
+  },
+  {
+    icon: CreditCard,
+    title: "Payments",
+    description:
+      "Payments are made to your child's school directly, so you never have to worry about misuse of funds.",
+    color: "bg-warm-orange-light",
+    iconColor: "text-accent",
+  },
   {
     icon: Eye,
     title: "Transparency",
@@ -19,41 +35,25 @@ const features = [
   },
   {
     icon: Lock,
-    title: "Secure",
+    title: "Security",
     description:
       "We hold strict security and privacy protocols to safeguard your data and payments.",
     color: "bg-warm-orange-light",
     iconColor: "text-accent",
   },
   {
-    icon: Clock,
-    title: "Quick approvals",
+    icon: EyeOff,
+    title: "Confidentiality",
     description:
-      "Apply in minutes and get decisions quickly, so school plans stay on track.",
+      "We protect all information and trust placed in us, safeguarding the privacy of every parent we serve.",
     color: "bg-teal-light",
     iconColor: "text-primary",
-  },
-  {
-    icon: Shield,
-    title: "Reliable",
-    description:
-      "Consistently reliable service, ensuring timely school fee financing for every family.",
-    color: "bg-warm-orange-light",
-    iconColor: "text-accent",
   },
   {
     icon: Heart,
     title: "Empowerment",
     description:
       "A fraction of each transaction contributes directly to the Edike Foundation, empowering children through education.",
-    color: "bg-teal-light",
-    iconColor: "text-primary",
-  },
-  {
-    icon: CreditCard,
-    title: "Payments",
-    description:
-      "Payments are made to your child's school directly, so you never have to worry about misuse of funds.",
     color: "bg-warm-orange-light",
     iconColor: "text-accent",
   },
