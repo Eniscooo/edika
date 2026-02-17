@@ -25,13 +25,8 @@ const renderContent = (content: string) => {
       }
       if (trimmed.startsWith("---")) return <hr key={i} className="my-8 border-border" />;
       return (
-        <p key={i} className="text-muted-foreground leading-relaxed mb-4">
-          {trimmed.split("\n").map((line, j) => (
-            <span key={j}>
-              {line}
-              {j < trimmed.split("\n").length - 1 && <br />}
-            </span>
-          ))}
+        <p key={i} className="text-muted-foreground leading-relaxed mb-4 text-justify">
+          {trimmed}
         </p>
       );
     });
@@ -112,10 +107,12 @@ const BlogPostPage = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="mt-10 prose prose-lg max-w-none"
+                className="mt-10"
               >
                 {hasContent ? (
-                  <div className="blog-content">{renderContent(post.content!)}</div>
+                  <div className="space-y-4 text-muted-foreground leading-relaxed text-base sm:text-lg">
+                    {renderContent(post.content!)}
+                  </div>
                 ) : (
                   <>
                     <p className="text-muted-foreground text-lg mb-6">{post.excerpt}</p>

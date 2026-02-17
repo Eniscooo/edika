@@ -23,7 +23,7 @@ const AboutPage = () => {
       <main>
         {/* Page Hero */}
         <PageHero
-          title="About Us"
+          title="Who We Are"
           description="A lending organization dedicated to removing financial barriers to quality education in Africa."
           image={aboutHeroImage}
           imageAlt="About Edike - Education for every African child"

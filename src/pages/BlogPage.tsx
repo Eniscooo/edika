@@ -3,7 +3,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Footer } from "@/components/layout/Footer";
 import { SEO } from "@/components/SEO";
 import { motion } from "framer-motion";
-import { Calendar, Clock, ArrowRight } from "lucide-react";
+import { Clock, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import blogHeroImage from "@/assets/vitaly-gariev-Hrnx1dLzero-unsplash.jpg";
 import { blogPosts } from "@/data/blogPosts";
@@ -69,10 +69,6 @@ const BlogPage = () => {
 
                           {/* Meta */}
                           <div className="flex items-center gap-4 text-sm text-muted-foreground pt-4 border-t border-border">
-                            <div className="flex items-center gap-1.5">
-                              <Calendar className="w-4 h-4" />
-                              <span>{post.date}</span>
-                            </div>
                             <div className="flex items-center gap-1.5">
                               <Clock className="w-4 h-4" />
                               <span>{post.readTime}</span>

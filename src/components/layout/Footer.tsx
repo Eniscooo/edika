@@ -16,11 +16,6 @@ const footerLinks = {
     { label: "Blog", href: "/blog" },
     { label: "Gallery", href: "/gallery" },
   ],
-  legal: [
-    { label: "Privacy Policy", href: "#" },
-    { label: "Terms of Service", href: "#" },
-    { label: "Cookie Policy", href: "#" },
-  ],
 };
 
 const socialLinks = [
@@ -140,17 +135,6 @@ export const Footer = () => {
             <p className="text-background/60 text-sm">
               © {new Date().getFullYear()} Edike Africa. All rights reserved.
             </p>
-            <div className="flex gap-6">
-              {footerLinks.legal.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="text-background/60 text-sm hover:text-primary transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
           </div>
         </div>
       </div>

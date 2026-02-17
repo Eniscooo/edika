@@ -26,7 +26,7 @@ const WhyChooseEdikePage = () => {
           title={
             <>
               <span className="text-2xl sm:text-3xl lg:text-4xl block mb-1">Why Choose</span>
-              <span className="text-primary text-4xl sm:text-6xl lg:text-7xl font-bold block tracking-tight">Edike</span>
+              <span className="text-primary text-5xl sm:text-7xl lg:text-8xl font-bold block tracking-wide">Edike</span>
             </>
           }
           description="Discover why thousands of parents trust Edike for their children's education financing."

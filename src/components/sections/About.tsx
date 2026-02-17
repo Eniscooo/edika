@@ -50,13 +50,10 @@ export const About = () => {
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
             <div className="absolute bottom-0 left-0 w-48 h-48 bg-accent/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
             <div className="relative">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-8">
-                About Edike
-              </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-8 leading-tight max-w-2xl">
                 Removing financial barriers to quality education across Africa
               </h2>
-              <div className="space-y-6 text-muted-foreground leading-relaxed text-base sm:text-lg max-w-3xl">
+              <div className="space-y-6 text-muted-foreground leading-relaxed text-base sm:text-lg max-w-3xl text-justify">
                 <p>
                   Edike is a lending organization dedicated to enabling families to provide continuous schooling for their children. Through affordable loans and innovative digital tools, we make quality education accessible.
                 </p>

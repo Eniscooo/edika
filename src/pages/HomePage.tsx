@@ -4,7 +4,7 @@ import { TrustedPartners } from "@/components/sections/TrustedPartners";
 import { Footer } from "@/components/layout/Footer";
 import { SEO } from "@/components/SEO";
 import { motion } from "framer-motion";
-import { ArrowRight, Shield, Clock, School, Heart, Calendar } from "lucide-react";
+import { ArrowRight, Shield, Clock, School, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { getAppStoreUrl } from "@/utils/appStore";
@@ -186,10 +186,6 @@ const HomePage = () => {
 
                         {/* Meta */}
                         <div className="flex items-center gap-4 text-sm text-muted-foreground pt-4 border-t border-border">
-                          <div className="flex items-center gap-1.5">
-                            <Calendar className="w-4 h-4" />
-                            <span>{post.date}</span>
-                          </div>
                           <div className="flex items-center gap-1.5">
                             <Clock className="w-4 h-4" />
                             <span>{post.readTime}</span>
