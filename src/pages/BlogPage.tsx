@@ -37,8 +37,7 @@ const BlogPage = () => {
                   <motion.article
                     key={post.id}
                     initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                     className="group"
                   >
@@ -90,8 +89,7 @@ const BlogPage = () => {
               {/* Newsletter CTA */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
                 className="mt-16 bg-gradient-to-br from-primary to-teal-700 rounded-2xl p-8 md:p-12 text-center text-white"
               >

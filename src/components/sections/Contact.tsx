@@ -35,8 +35,7 @@ export const Contact = () => {
           {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
           >
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
@@ -66,8 +65,7 @@ export const Contact = () => {
           {/* Right - Contact Cards */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
             className="space-y-4"
           >
@@ -78,8 +76,7 @@ export const Contact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.3 + index * 0.1 }}
                 className="group flex items-center justify-between p-6 rounded-2xl bg-background border border-border hover:border-primary/30 hover:shadow-large transition-all duration-300"
               >
@@ -102,8 +99,7 @@ export const Contact = () => {
             {/* CTA Card */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.6 }}
               className="bg-hero-gradient rounded-2xl p-8 text-center"
             >

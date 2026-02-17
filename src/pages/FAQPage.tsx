@@ -121,8 +121,7 @@ const FAQPage = () => {
                 <motion.div
                   key={categoryIndex}
                   initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: categoryIndex * 0.1 }}
                   className="mb-12 last:mb-0"
                 >
@@ -155,8 +154,7 @@ const FAQPage = () => {
               {/* Still Have Questions CTA */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
                 className="mt-16 bg-card rounded-2xl p-8 border border-border text-center"
               >

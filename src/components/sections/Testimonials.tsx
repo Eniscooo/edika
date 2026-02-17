@@ -50,9 +50,17 @@ function AnimatedCounter({
   const [count, setCount] = useState(0);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
+  const [fallbackTrigger, setFallbackTrigger] = useState(false);
+  const shouldAnimate = isInView || fallbackTrigger;
+
+  // Fallback: trigger animation after 500ms if useInView never fires (e.g. on direct load / new tab)
+  useEffect(() => {
+    const t = setTimeout(() => setFallbackTrigger(true), 500);
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
-    if (!isInView) return;
+    if (!shouldAnimate) return;
 
     let startTime: number;
     const startValue = 0;
@@ -69,7 +77,7 @@ function AnimatedCounter({
     };
 
     requestAnimationFrame(animate);
-  }, [isInView, value, duration]);
+  }, [shouldAnimate, value, duration]);
 
   const displayValue = Number.isInteger(value)
     ? Math.round(count)
@@ -91,8 +99,7 @@ export const Testimonials = () => {
         {/* Stats */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20"
         >
@@ -100,8 +107,7 @@ export const Testimonials = () => {
             <motion.div
               key={index}
               initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
+              animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="text-center p-6 rounded-2xl bg-background border border-border"
             >
@@ -120,8 +126,7 @@ export const Testimonials = () => {
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
@@ -143,8 +148,7 @@ export const Testimonials = () => {
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="group"
             >
