@@ -1,6 +1,4 @@
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
 import {
   UserPlus,
   ShieldCheck,
@@ -41,9 +39,6 @@ const steps = [
 ];
 
 export const HowItWorks = () => {
-  const containerRef = useRef(null);
-  const isInView = useInView(containerRef, { once: true, margin: "-100px" });
-
   return (
     <section id="how-it-works" className="section-padding bg-card">
       <div className="container-tight mx-auto">
@@ -68,7 +63,7 @@ export const HowItWorks = () => {
         </motion.div>
 
         {/* Steps */}
-        <div ref={containerRef} className="relative">
+        <div className="relative">
           {/* Connection Line */}
           <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-border -translate-y-1/2" />
 
@@ -77,7 +72,8 @@ export const HowItWorks = () => {
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.15 }}
                 className="relative group"
               >
