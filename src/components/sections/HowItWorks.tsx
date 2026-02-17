@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import {
   UserPlus,
   ShieldCheck,
@@ -43,12 +42,7 @@ export const HowItWorks = () => {
     <section id="how-it-works" className="section-padding bg-card">
       <div className="container-tight mx-auto">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16">
           <span className="inline-block px-4 py-1.5 rounded-full bg-teal-light text-primary text-sm font-semibold mb-4">
             Simple Process
           </span>
@@ -59,7 +53,7 @@ export const HowItWorks = () => {
             Getting started with Edike is quick and straightforward. Follow
             these simple steps to secure your child's education.
           </p>
-        </motion.div>
+        </div>
 
         {/* Steps */}
         <div className="relative">
@@ -68,13 +62,7 @@ export const HowItWorks = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-4">
             {steps.map((step, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
-                className="relative group"
-              >
+              <div key={index} className="relative group">
                 <div className="bg-background rounded-2xl p-6 border border-border hover:border-primary/30 hover:shadow-large transition-all duration-300 h-full">
                   {/* Step Number */}
                   <div className="absolute -top-3 left-6 w-7 h-7 rounded-full bg-primary text-primary-foreground text-sm font-bold flex items-center justify-center">
@@ -101,18 +89,13 @@ export const HowItWorks = () => {
                     </div>
                   </div>
                 )}
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
 
         {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="text-center mt-12"
-        >
+        <div className="text-center mt-12">
           <Button variant="accent" size="lg" className="group" asChild>
             <a
               href={getAppStoreUrl()}
@@ -123,7 +106,7 @@ export const HowItWorks = () => {
               <ArrowRight className="ml-1 group-hover:translate-x-1 transition-transform" />
             </a>
           </Button>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
