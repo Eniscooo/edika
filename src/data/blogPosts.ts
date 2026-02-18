@@ -1,3 +1,5 @@
+export type ResourceType = "blog" | "case-study" | "research" | "guide";
+
 export interface BlogPost {
   id: number;
   title: string;
@@ -7,6 +9,7 @@ export interface BlogPost {
   category: string;
   image: string;
   content?: string;
+  type?: ResourceType; // Optional for backward compatibility
 }
 
 export const blogPosts: BlogPost[] = [
@@ -18,6 +21,7 @@ export const blogPosts: BlogPost[] = [
     date: "January 15, 2024",
     readTime: "5 min read",
     category: "Financial Planning",
+    type: "blog",
     image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop",
     content: `
 Paying school fees is one of the biggest financial challenges Nigerian parents face each term. With rising costs and unpredictable income, it's easy to feel overwhelmed. Here are five practical tips to help you manage school fees more effectively and keep your child in school.
@@ -55,6 +59,7 @@ With the right strategies and support, school fees don't have to stand in the wa
     date: "January 10, 2024",
     readTime: "7 min read",
     category: "Education",
+    type: "guide",
     image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop",
     content: `
 Education is one of the best investments you can make in your child's future. But when school fees come due and funds are tight, many parents face difficult choices. Education financing exists to bridge that gap. This guide explains what it is, how it works, and how to choose the right option for your family.
@@ -98,6 +103,7 @@ Understanding your options is the first step. With the right education financing
     date: "January 5, 2024",
     readTime: "6 min read",
     category: "Company News",
+    type: "blog",
     image: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=600&fit=crop",
     content: `
 At Edike, we're on a mission: to ensure no child in Africa misses school because their parents can't pay fees when they're due. Here's how we're turning that vision into reality.
@@ -137,6 +143,7 @@ Education shouldn't wait. At Edike, we're making sure it doesn't have to. Join u
     date: "December 28, 2023",
     readTime: "8 min read",
     category: "Financial Planning",
+    type: "guide",
     image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&h=600&fit=crop",
   },
   {
@@ -147,6 +154,7 @@ Education shouldn't wait. At Edike, we're making sure it doesn't have to. Join u
     date: "December 20, 2023",
     readTime: "5 min read",
     category: "Education",
+    type: "research",
     image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=600&fit=crop",
   },
   {
@@ -157,6 +165,7 @@ Education shouldn't wait. At Edike, we're making sure it doesn't have to. Join u
     date: "December 15, 2023",
     readTime: "6 min read",
     category: "Success Stories",
+    type: "case-study",
     image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop",
   },
 ];

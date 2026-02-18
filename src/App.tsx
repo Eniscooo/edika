@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { ScrollToTop } from "@/components/ScrollToTop";
@@ -30,6 +30,12 @@ const queryClient = new QueryClient({
   },
 });
 
+// Redirect component for legacy blog routes with ID
+const BlogIdRedirect = () => {
+  const { id } = useParams();
+  return <Navigate to={`/resources/${id}`} replace />;
+};
+
 const App = () => (
   <ErrorBoundary>
     <HelmetProvider>
@@ -49,8 +55,11 @@ const App = () => (
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/faqs" element={<FAQPage />} />
-                <Route path="/blog" element={<BlogPage />} />
-                <Route path="/blog/:id" element={<BlogPostPage />} />
+                <Route path="/resources" element={<BlogPage />} />
+                <Route path="/resources/:id" element={<BlogPostPage />} />
+                {/* Legacy blog routes redirect to resources */}
+                <Route path="/blog" element={<Navigate to="/resources" replace />} />
+                <Route path="/blog/:id" element={<BlogIdRedirect />} />
                 <Route path="/gallery" element={<GalleryPage />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />

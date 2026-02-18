@@ -105,7 +105,7 @@ const HomePage = () => {
         {/* Trusted Partners Section */}
         <TrustedPartners />
 
-        {/* Blog Section */}
+        {/* Resources Section */}
         <section className="section-padding bg-background">
           <div className="container-tight mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
@@ -115,10 +115,10 @@ const HomePage = () => {
               className="text-center mb-12"
             >
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
-                Latest from Our Blog
+                Latest Resources
               </h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Insights, tips, and stories about education financing
+                Insights, case studies, and research on education financing, financial planning, and transforming education access across Africa
               </p>
             </motion.div>
 
@@ -159,7 +159,7 @@ const HomePage = () => {
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   className="group"
                 >
-                  <Link to={`/blog/${post.id}`} className="block">
+                  <Link to={`/resources/${post.id}`} className="block">
                     <div className="bg-card rounded-2xl overflow-hidden border border-border hover:border-primary/30 hover:shadow-lg transition-all duration-300 h-full flex flex-col">
                       {/* Image */}
                       <div className="relative h-48 overflow-hidden">
@@ -199,9 +199,9 @@ const HomePage = () => {
               transition={{ duration: 0.6 }}
               className="text-center"
             >
-              <Link to="/blog">
+              <Link to="/resources">
                 <Button variant="outline" size="lg" className="group">
-                  View All Blog Posts
+                  View All Resources
                   <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>

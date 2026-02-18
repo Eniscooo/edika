@@ -13,7 +13,7 @@ const footerLinks = {
   ],
   support: [
     { label: "FAQs", href: "/faqs" },
-    { label: "Blog", href: "/blog" },
+    { label: "Resources", href: "/resources" },
     { label: "Gallery", href: "/gallery" },
   ],
 };

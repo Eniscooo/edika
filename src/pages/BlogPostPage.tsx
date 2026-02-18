@@ -36,15 +36,41 @@ const BlogPostPage = () => {
   const { id } = useParams();
   const post = id ? getBlogPost(Number(id)) : undefined;
 
-  if (!post || post.id > 3) {
+  if (!post) {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
         <main className="section-padding text-center">
           <h1 className="text-2xl font-bold mb-4">Post not found</h1>
-          <Link to="/blog" className="text-primary hover:underline">
-            Back to Blog
+          <Link to="/resources" className="text-primary hover:underline">
+            Back to Resources
           </Link>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  const isComingSoon = post.id > 3 || ["case-study", "research", "guide"].includes(post.type ?? "blog");
+
+  if (isComingSoon) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <main className="section-padding">
+          <div className="container-tight mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl text-center py-16">
+            <h1 className="text-3xl font-bold text-foreground mb-4">Coming soon</h1>
+            <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
+              We're working on this content. Check back later or explore our articles in the meantime.
+            </p>
+            <Link
+              to="/resources"
+              className="inline-flex items-center gap-2 text-primary font-semibold hover:underline"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to Resources
+            </Link>
+          </div>
         </main>
         <Footer />
       </div>
@@ -56,9 +82,9 @@ const BlogPostPage = () => {
   return (
     <>
       <SEO
-        title={`${post.title} | Edike Blog`}
+        title={`${post.title} | Edike Resources`}
         description={post.excerpt}
-        canonical={`https://edike.africa/blog/${post.id}`}
+        canonical={`https://edike.africa/resources/${post.id}`}
       />
       <div className="min-h-screen bg-background">
         <Navbar />
@@ -66,11 +92,11 @@ const BlogPostPage = () => {
           <article className="section-padding">
             <div className="container-tight mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
               <Link
-                to="/blog"
+                to="/resources"
                 className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary mb-8 transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
-                Back to Blog
+                Back to Resources
               </Link>
 
               <motion.header
@@ -78,9 +104,6 @@ const BlogPostPage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
               >
-                <span className="inline-block px-3 py-1 bg-primary/10 text-primary text-sm font-semibold rounded-full mb-4">
-                  {post.category}
-                </span>
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 leading-tight">
                   {post.title}
                 </h1>
@@ -118,8 +141,8 @@ const BlogPostPage = () => {
                     <p className="text-muted-foreground text-lg mb-6">{post.excerpt}</p>
                     <p className="text-muted-foreground">
                       This article is coming soon. Check back later or{" "}
-                      <Link to="/blog" className="text-primary hover:underline">
-                        browse other posts
+                      <Link to="/resources" className="text-primary hover:underline">
+                        browse other resources
                       </Link>
                       .
                     </p>
@@ -134,11 +157,11 @@ const BlogPostPage = () => {
                 className="mt-12 pt-8 border-t border-border"
               >
                 <Link
-                  to="/blog"
+                  to="/resources"
                   className="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all"
                 >
                   <ArrowLeft className="w-4 h-4" />
-                  Back to all posts
+                  Back to all resources
                 </Link>
               </motion.div>
             </div>
