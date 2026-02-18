@@ -3,7 +3,6 @@ import { HowItWorks } from "@/components/sections/HowItWorks";
 import { PageHero } from "@/components/sections/PageHero";
 import { Footer } from "@/components/layout/Footer";
 import { SEO } from "@/components/SEO";
-import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
@@ -43,11 +42,7 @@ const HowItWorksPage = () => {
         <section className="section-padding bg-muted/30">
           <div className="container-tight mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6 }}
-              >
+              <div>
                 <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
                   What You'll Need
                 </h2>
@@ -56,26 +51,18 @@ const HowItWorksPage = () => {
                 </p>
                 <ul className="space-y-4">
                   {requirements.map((req, index) => (
-                    <motion.li
+                    <li
                       key={index}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.4, delay: index * 0.1 }}
                       className="flex items-center gap-3"
                     >
                       <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0" />
                       <span className="text-foreground">{req}</span>
-                    </motion.li>
+                    </li>
                   ))}
                 </ul>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="glass-card p-8"
-              >
+              <div className="glass-card p-8">
                 <h3 className="text-2xl font-display font-bold text-foreground mb-4">
                   Ready to Apply?
                 </h3>
@@ -99,7 +86,7 @@ const HowItWorksPage = () => {
                     </Button>
                   </Link>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>
