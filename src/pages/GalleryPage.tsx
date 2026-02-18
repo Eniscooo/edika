@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { PageHero } from "@/components/sections/PageHero";
 import { Footer } from "@/components/layout/Footer";
 import { SEO } from "@/components/SEO";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
 
 const eventGalleries = [
@@ -68,8 +68,74 @@ const eventGalleries = [
 type GalleryImage = { src: string; alt: string; title?: string };
 
 const GalleryPage = () => {
-  const [lightboxImage, setLightboxImage] = useState<GalleryImage | null>(null);
+  const [lightboxImageIndex, setLightboxImageIndex] = useState<number | null>(null);
   const [activeEvent, setActiveEvent] = useState<string | "all">("all");
+
+  // Get all images based on active filter
+  const allImages = useMemo(() => {
+    if (activeEvent === "all") {
+      return eventGalleries.flatMap(event => event.images);
+    }
+    const event = eventGalleries.find(e => e.id === activeEvent);
+    return event ? event.images : [];
+  }, [activeEvent]);
+
+  // Get current lightbox image
+  const lightboxImage = lightboxImageIndex !== null ? allImages[lightboxImageIndex] : null;
+
+  // Navigation functions
+  const goToPrevious = () => {
+    if (lightboxImageIndex === null) return;
+    const newIndex = lightboxImageIndex === 0 ? allImages.length - 1 : lightboxImageIndex - 1;
+    setLightboxImageIndex(newIndex);
+  };
+
+  const goToNext = () => {
+    if (lightboxImageIndex === null) return;
+    const newIndex = lightboxImageIndex === allImages.length - 1 ? 0 : lightboxImageIndex + 1;
+    setLightboxImageIndex(newIndex);
+  };
+
+  // Handle image click - find index in filtered list
+  const handleImageClick = (image: GalleryImage) => {
+    const index = allImages.findIndex(img => img.src === image.src);
+    setLightboxImageIndex(index >= 0 ? index : null);
+  };
+
+  // Close lightbox if filter changes and current index is out of bounds
+  useEffect(() => {
+    if (lightboxImageIndex !== null && lightboxImageIndex >= allImages.length) {
+      setLightboxImageIndex(null);
+    }
+  }, [activeEvent, allImages.length, lightboxImageIndex]);
+
+  // Keyboard navigation
+  useEffect(() => {
+    if (lightboxImageIndex === null) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setLightboxImageIndex(null);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        if (lightboxImageIndex === 0) {
+          setLightboxImageIndex(allImages.length - 1);
+        } else {
+          setLightboxImageIndex(lightboxImageIndex - 1);
+        }
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        if (lightboxImageIndex === allImages.length - 1) {
+          setLightboxImageIndex(0);
+        } else {
+          setLightboxImageIndex(lightboxImageIndex + 1);
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [lightboxImageIndex, allImages.length]);
 
   return (
     <>
@@ -157,7 +223,7 @@ const GalleryPage = () => {
                                     animate={{ opacity: 1, scale: 1 }}
                                     transition={{ duration: 0.3, delay: index * 0.03 }}
                                     className="group relative rounded-2xl overflow-hidden bg-card border border-border hover:border-primary/30 hover:shadow-large transition-all duration-300 cursor-pointer h-full"
-                                    onClick={() => setLightboxImage(item)}
+                                    onClick={() => handleImageClick(item)}
                                   >
                                     <div className="aspect-[4/3] overflow-hidden">
                                       <img
@@ -191,22 +257,64 @@ const GalleryPage = () => {
 
       {/* Lightbox */}
       <AnimatePresence>
-        {lightboxImage && (
+        {lightboxImage && lightboxImageIndex !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] bg-foreground/95 flex items-center justify-center p-4"
-            onClick={() => setLightboxImage(null)}
+            onClick={() => setLightboxImageIndex(null)}
           >
+            {/* Close Button */}
             <button
-              onClick={() => setLightboxImage(null)}
+              onClick={(e) => {
+                e.stopPropagation();
+                setLightboxImageIndex(null);
+              }}
               className="absolute top-4 right-4 w-10 h-10 rounded-full bg-background/20 flex items-center justify-center text-background hover:bg-background/30 transition-colors z-10"
               aria-label="Close"
             >
               <X size={24} />
             </button>
+
+            {/* Previous Button */}
+            {allImages.length > 1 && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goToPrevious();
+                }}
+                className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-background/20 flex items-center justify-center text-background hover:bg-background/30 transition-colors z-10"
+                aria-label="Previous image"
+              >
+                <ChevronLeft size={24} />
+              </button>
+            )}
+
+            {/* Next Button */}
+            {allImages.length > 1 && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goToNext();
+                }}
+                className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-background/20 flex items-center justify-center text-background hover:bg-background/30 transition-colors z-10"
+                aria-label="Next image"
+              >
+                <ChevronRight size={24} />
+              </button>
+            )}
+
+            {/* Image Counter */}
+            {allImages.length > 1 && (
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-background/20 text-background text-sm font-medium z-10">
+                {lightboxImageIndex + 1} / {allImages.length}
+              </div>
+            )}
+
+            {/* Image */}
             <motion.div
+              key={lightboxImage.src}
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
