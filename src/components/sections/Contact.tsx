@@ -24,6 +24,9 @@ import {
 } from "@/components/ui/select";
 import { getAppStoreUrl } from "@/utils/appStore";
 
+// Contact form endpoint (PHP script with PHPMailer). Set in .env as VITE_CONTACT_FORM_URL
+const CONTACT_FORM_URL = import.meta.env.VITE_CONTACT_FORM_URL || "";
+
 const subjectOptions = [
   { value: "inquiries", label: "General inquiries" },
   { value: "deleting-account", label: "Deleting account" },
@@ -70,6 +73,8 @@ const contactMethods = [
 
 export const Contact = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
@@ -82,9 +87,40 @@ export const Contact = () => {
     },
   });
 
-  const onSubmit = (/* data: ContactFormValues */) => {
-    setSubmitted(true);
-    form.reset();
+  const onSubmit = async (data: ContactFormValues) => {
+    setSubmitError(null);
+    setIsSubmitting(true);
+
+    if (CONTACT_FORM_URL) {
+      try {
+        const subjectLabel = subjectOptions.find((o) => o.value === data.subject)?.label ?? data.subject;
+        const res = await fetch(CONTACT_FORM_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: data.name,
+            email: data.email,
+            phone: data.phone || "",
+            subject: subjectLabel,
+            description: data.description,
+          }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || (json && (json as { success?: boolean }).success === false)) {
+          throw new Error((json as { error?: string })?.error || "Failed to send");
+        }
+        setSubmitted(true);
+        form.reset();
+      } catch (e) {
+        setSubmitError("Something went wrong. Please try again or contact us via WhatsApp/email.");
+      } finally {
+        setIsSubmitting(false);
+      }
+    } else {
+      setSubmitted(true);
+      form.reset();
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -166,7 +202,7 @@ export const Contact = () => {
                           <Select onValueChange={field.onChange} value={field.value || undefined}>
                             <FormControl>
                               <SelectTrigger>
-                                <SelectValue placeholder="Reason for message" />
+                                <SelectValue placeholder="Select option" />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
@@ -195,9 +231,12 @@ export const Contact = () => {
                       </FormItem>
                     )}
                   />
-                  <Button type="submit" className="w-full sm:w-auto" size="lg">
+                  {submitError && (
+                    <p className="text-sm text-destructive">{submitError}</p>
+                  )}
+                  <Button type="submit" className="w-full sm:w-auto" size="lg" disabled={isSubmitting}>
                     <Send className="w-4 h-4 mr-2" />
-                    Submit
+                    {isSubmitting ? "Sending..." : "Submit"}
                   </Button>
                 </form>
               </Form>
