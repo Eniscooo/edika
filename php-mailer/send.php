@@ -24,7 +24,10 @@ if (is_file($envFile) && is_readable($envFile)) {
       list($key, $val) = explode('=', $line, 2);
       $key = trim($key);
       $val = trim($val, " \t\"'");
-      if ($key !== '') putenv("$key=$val");
+      if ($key !== '') {
+        putenv("$key=$val");
+        $_ENV[$key] = $val;
+      }
     }
   }
 }
@@ -54,34 +57,54 @@ if (!$data || !isset($data['name'], $data['email'], $data['subject'], $data['des
   exit;
 }
 
-$toEmail  = getenv('CONTACT_TO_EMAIL');
-$smtpUser = getenv('SMTP_USER');
-$smtpPass = getenv('SMTP_PASS');
-$smtpHost = getenv('SMTP_HOST');
+function env($key, $default = null) {
+  $v = getenv($key);
+  if ($v !== false && $v !== '') return $v;
+  $v = isset($_ENV[$key]) ? $_ENV[$key] : null;
+  return ($v !== null && $v !== '') ? $v : $default;
+}
+
+$toEmail  = env('CONTACT_TO_EMAIL');
+$smtpUser = env('SMTP_USER');
+$smtpPass = env('SMTP_PASS');
+$smtpHost = env('SMTP_HOST');
 
 if (!$toEmail || !$smtpUser || !$smtpPass || !$smtpHost) {
-  http_response_code(500);
-  echo json_encode(['success' => false, 'error' => 'Failed to send message']);
+  http_response_code(503);
+  echo json_encode(['success' => false, 'error' => 'Contact form is not configured. Please add .env with SMTP settings.']);
   exit;
 }
 
-$fromName = getenv('CONTACT_FROM_NAME') ?: 'Edike Contact Form';
+$vendorAutoload = __DIR__ . '/vendor/autoload.php';
+if (!is_file($vendorAutoload)) {
+  http_response_code(503);
+  echo json_encode(['success' => false, 'error' => 'Server setup incomplete. Run composer install in php-mailer folder.']);
+  exit;
+}
 
-require __DIR__ . '/vendor/autoload.php';
+try {
+  require $vendorAutoload;
+} catch (Throwable $e) {
+  error_log('[Edike send.php] Autoload failed: ' . $e->getMessage());
+  http_response_code(500);
+  echo json_encode(['success' => false, 'error' => 'Server setup error. Check server error logs.']);
+  exit;
+}
 
 use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
+use PHPMailer\PHPMailer\Exception as MailerException;
 
+$fromName = env('CONTACT_FROM_NAME', 'Edike Contact Form');
 $mail = new PHPMailer(true);
 
 try {
   $mail->isSMTP();
   $mail->Host       = $smtpHost;
-  $mail->Port       = (int) (getenv('SMTP_PORT') ?: 587);
+  $mail->Port       = (int) (env('SMTP_PORT') ?: 587);
   $mail->SMTPAuth   = true;
   $mail->Username   = $smtpUser;
   $mail->Password   = $smtpPass;
-  $mail->SMTPSecure = getenv('SMTP_SECURE') ?: PHPMailer::ENCRYPTION_STARTTLS;
+  $mail->SMTPSecure = env('SMTP_SECURE') ?: PHPMailer::ENCRYPTION_STARTTLS;
 
   $mail->setFrom($smtpUser, $fromName);
   $mail->addAddress($toEmail);
@@ -145,7 +168,12 @@ try {
 
   $mail->send();
   echo json_encode(['success' => true]);
-} catch (Exception $e) {
+} catch (MailerException $e) {
+  error_log('[Edike send.php] SMTP/mail error: ' . $e->getMessage());
   http_response_code(500);
   echo json_encode(['success' => false, 'error' => 'Failed to send message']);
+} catch (Throwable $e) {
+  error_log('[Edike send.php] Unexpected error: ' . $e->getMessage());
+  http_response_code(500);
+  echo json_encode(['success' => false, 'error' => 'Something went wrong. Please try again later.']);
 }
