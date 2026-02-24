@@ -1,6 +1,6 @@
 # Contact form – PHP Mailer backend
 
-The contact form on the site POSTs JSON to this script, which sends an email via PHPMailer.
+The contact form on the site POSTs JSON to this script, which sends an email via PHPMailer. **Credentials and addresses are read only from server environment variables** – they are never in the frontend or in this repo, so they cannot be seen in the browser console or by inspecting the app.
 
 ## 1. Install dependencies
 
@@ -11,24 +11,26 @@ cd php-mailer
 composer install
 ```
 
-## 2. Configure
+## 2. Configure (server only)
 
-Set environment variables (or edit `send.php` defaults):
+Use **Gmail SMTP**. Google requires an **App Password** (not your normal Gmail password):
 
-| Variable           | Description |
-|--------------------|-------------|
-| `CONTACT_TO_EMAIL` | Email address that receives contact messages (default: support@edike.africa) |
-| `CONTACT_FROM_NAME`| Name used in the "From" header (optional) |
-| `SMTP_HOST`        | SMTP server (e.g. smtp.gmail.com). If not set, PHP `mail()` is used |
-| `SMTP_PORT`        | SMTP port (default 587) |
-| `SMTP_USER`        | SMTP username |
-| `SMTP_PASS`        | SMTP password |
-| `SMTP_SECURE`      | e.g. `tls` or `ssl` (optional) |
+1. Use a Gmail account for sending (e.g. notification@edike.africa if it’s a Gmail address, or any Gmail you control).
+2. Turn on 2-Step Verification: [Google Account → Security](https://myaccount.google.com/security).
+3. Create an App Password: Security → 2-Step Verification → App passwords → generate one for “Mail”.
+4. Put that 16-character password in `SMTP_PASS` (no spaces).
 
-Example with Gmail SMTP:
+| Variable           | Description | Gmail value |
+|--------------------|-------------|-------------|
+| `CONTACT_TO_EMAIL` | Where contact messages are delivered | `support@edike.africa` |
+| `CONTACT_FROM_NAME`| "From" display name | `Edike Contact Form` |
+| `SMTP_HOST`        | Outgoing server | **`smtp.gmail.com`** |
+| `SMTP_PORT`        | Submission port | **`587`** |
+| `SMTP_SECURE`      | Encryption | **`tls`** |
+| `SMTP_USER`        | Full Gmail address | `your@gmail.com` |
+| `SMTP_PASS`        | Gmail **App Password** (16 chars) | *(set only on the server)* |
 
-- Enable "App passwords" for your Google account and use that as `SMTP_PASS`.
-- `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_USER=your@gmail.com`, `SMTP_PASS=app-password`.
+Set these **on the server** (env vars or a `.env` file in `php-mailer/` that is **not** committed to git). Copy `.env.example` to `.env` and fill in the Gmail address and App Password. Emails are sent **to** `CONTACT_TO_EMAIL` and **from** `SMTP_USER`; replies go to the submitter’s email.
 
 ## 3. Deploy
 
