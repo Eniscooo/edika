@@ -1,7 +1,31 @@
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import { motion } from "framer-motion";
-import { MessageCircle, Mail, Phone, MapPin, ArrowRight } from "lucide-react";
+import { MessageCircle, Mail, Phone, MapPin, ArrowRight, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { getAppStoreUrl } from "@/utils/appStore";
+
+const contactFormSchema = z.object({
+  name: z.string().min(1, "Name is required"),
+  email: z.string().min(1, "Email is required").email("Enter a valid email"),
+  phone: z.string().optional(),
+  subject: z.string().min(1, "Subject is required"),
+  description: z.string().min(1, "Message is required"),
+});
+
+type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 const contactMethods = [
   {
@@ -28,6 +52,24 @@ const contactMethods = [
 ];
 
 export const Contact = () => {
+  const [submitted, setSubmitted] = useState(false);
+
+  const form = useForm<ContactFormValues>({
+    resolver: zodResolver(contactFormSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+      subject: "",
+      description: "",
+    },
+  });
+
+  const onSubmit = (/* data: ContactFormValues */) => {
+    setSubmitted(true);
+    form.reset();
+  };
+
   return (
     <section id="contact" className="section-padding bg-card">
       <div className="container-tight mx-auto">
@@ -56,10 +98,93 @@ export const Contact = () => {
               </p>
             </div>
 
-            <div className="flex items-center gap-3 text-muted-foreground">
+            <div className="flex items-center gap-3 text-muted-foreground mb-8">
               <MapPin className="w-5 h-5 text-primary" />
               <span>Lagos, Nigeria</span>
             </div>
+
+            {/* Contact Form */}
+            {submitted ? (
+              <div className="rounded-2xl border border-border bg-teal-light/50 p-6">
+                <p className="text-lg font-medium text-foreground">
+                  Thank you for your message. We&apos;ll get back to you soon.
+                </p>
+              </div>
+            ) : (
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Your name" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Email address</FormLabel>
+                        <FormControl>
+                          <Input type="email" placeholder="you@example.com" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="phone"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Phone number <span className="text-muted-foreground font-normal">(optional)</span></FormLabel>
+                        <FormControl>
+                          <Input type="tel" placeholder="+234 000 000 0000" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="subject"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Subject</FormLabel>
+                        <FormControl>
+                          <Input placeholder="What is this about?" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="description"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Description</FormLabel>
+                        <FormControl>
+                          <Textarea placeholder="Your message..." rows={4} className="resize-none" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <Button type="submit" className="w-full sm:w-auto" size="lg">
+                    <Send className="w-4 h-4 mr-2" />
+                    Submit
+                  </Button>
+                </form>
+              </Form>
+            )}
           </motion.div>
 
           {/* Right - Contact Cards */}
