@@ -15,7 +15,24 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { getAppStoreUrl } from "@/utils/appStore";
+
+const subjectOptions = [
+  { value: "inquiries", label: "General inquiries" },
+  { value: "deleting-account", label: "Deleting account" },
+  { value: "payment-repayment", label: "Payment / repayment" },
+  { value: "school-application", label: "School or application help" },
+  { value: "feedback", label: "Feedback" },
+  { value: "partnership", label: "Partnership or collaboration" },
+  { value: "other", label: "Other" },
+];
 
 const contactFormSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -89,82 +106,82 @@ export const Contact = () => {
               you through every step.
             </p>
 
-            <div className="bg-teal-light rounded-2xl p-6 mb-8">
-              <p className="text-foreground font-medium mb-2">
-                "We're here to help you through every step."
-              </p>
-              <p className="text-sm text-muted-foreground">
-                — The Edike Support Team
-              </p>
-            </div>
-
             <div className="flex items-center gap-3 text-muted-foreground mb-8">
               <MapPin className="w-5 h-5 text-primary" />
               <span>Lagos, Nigeria</span>
             </div>
 
             {/* Contact Form */}
-            {submitted ? (
-              <div className="rounded-2xl border border-border bg-teal-light/50 p-6">
-                <p className="text-lg font-medium text-foreground">
-                  Thank you for your message. We&apos;ll get back to you soon.
-                </p>
-              </div>
-            ) : (
+            {!submitted && (
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Name</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Your name" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Email address</FormLabel>
-                        <FormControl>
-                          <Input type="email" placeholder="you@example.com" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="phone"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Phone number <span className="text-muted-foreground font-normal">(optional)</span></FormLabel>
-                        <FormControl>
-                          <Input type="tel" placeholder="+234 000 000 0000" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="subject"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Subject</FormLabel>
-                        <FormControl>
-                          <Input placeholder="What is this about?" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="name"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Name</FormLabel>
+                          <FormControl>
+                            <Input placeholder="Your name" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="email"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Email address</FormLabel>
+                          <FormControl>
+                            <Input type="email" placeholder="you@example.com" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="phone"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Phone number <span className="text-muted-foreground font-normal">(optional)</span></FormLabel>
+                          <FormControl>
+                            <Input type="tel" placeholder="+234 000 000 0000" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="subject"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Subject</FormLabel>
+                          <Select onValueChange={field.onChange} value={field.value || undefined}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Reason for message" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {subjectOptions.map((opt) => (
+                                <SelectItem key={opt.value} value={opt.value}>
+                                  {opt.label}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
                   <FormField
                     control={form.control}
                     name="description"
@@ -247,6 +264,30 @@ export const Contact = () => {
             </motion.div>
           </motion.div>
         </div>
+
+        {/* Parting message - between/below the two columns */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mt-12 pt-8 border-t border-border text-center"
+        >
+          <div className="rounded-2xl border border-border bg-teal-light/50 p-6 max-w-2xl mx-auto">
+            {submitted ? (
+              <p className="text-lg font-medium text-foreground">
+                Thank you for your message. We&apos;ll get back to you soon.
+              </p>
+            ) : (
+              <>
+                <p className="text-foreground font-medium mb-2">
+                  &quot;We&apos;re here to help you through every step.&quot;
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  — The Edike Support Team
+                </p>
+              </>
+            )}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
